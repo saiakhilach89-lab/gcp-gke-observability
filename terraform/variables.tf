@@ -1,0 +1,60 @@
+variable "project_id" {
+  type        = string
+  description = "Explicit existing GCP project. Never inferred by Terraform."
+  validation {
+    condition     = can(regex("^[a-z][a-z0-9-]{4,28}[a-z0-9]$", var.project_id))
+    error_message = "Supply a valid GCP project ID."
+  }
+}
+
+variable "allow_billable_resources" {
+  type        = bool
+  default     = false
+  description = "Explicit acknowledgement that this two-cluster lab is not free."
+}
+
+variable "name" {
+  type    = string
+  default = "gke-observe"
+  validation {
+    condition     = can(regex("^[a-z][a-z0-9-]{0,17}[a-z0-9]$", var.name))
+    error_message = "Use 2-19 lowercase letters, digits or hyphens, beginning with a letter."
+  }
+}
+
+variable "region" {
+  type    = string
+  default = "us-central1"
+}
+
+variable "zones" {
+  type    = map(string)
+  default = { primary = "us-central1-a", secondary = "us-central1-b" }
+  validation {
+    condition     = toset(keys(var.zones)) == toset(["primary", "secondary"])
+    error_message = "Exactly primary and secondary zones are required."
+  }
+}
+
+variable "operator_cidrs" {
+  type        = list(string)
+  description = "Trusted public IPv4 CIDRs allowed to reach cluster API servers."
+  validation {
+    condition = length(var.operator_cidrs) > 0 && alltrue([
+      for cidr in var.operator_cidrs :
+      can(cidrnetmask(cidr)) && try(tonumber(split("/", cidr)[1]) >= 24, false)
+    ])
+    error_message = "Supply explicit narrow IPv4 CIDRs (/24 or narrower), normally your public IP/32."
+  }
+}
+
+variable "machine_type" {
+  type    = string
+  default = "e2-standard-2"
+}
+
+variable "enable_public_ingress" {
+  type        = bool
+  default     = false
+  description = "Reserve two billable global IPs and allow public ingress installation."
+}

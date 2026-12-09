@@ -1,0 +1,32 @@
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata: {name: web, namespace: apps}
+spec:
+  healthCheck:
+    type: HTTP
+    requestPath: /healthz
+    port: 8080
+    checkIntervalSec: 10
+  timeoutSec: 30
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: apps
+  annotations:
+    kubernetes.io/ingress.class: gce
+    kubernetes.io/ingress.global-static-ip-name: __INGRESS_NAME__
+    kubernetes.io/ingress.allow-http: "true"
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /api/quote
+            pathType: Exact
+            backend:
+              service: {name: checkout, port: {number: 80}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: storefront, port: {number: 80}}

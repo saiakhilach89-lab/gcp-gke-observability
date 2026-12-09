@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: web
+  namespace: monitoring
+  labels: {release: observability}
+spec:
+  namespaceSelector:
+    matchNames: [apps]
+  selector:
+    matchLabels: {monitoring: web}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      scrapeTimeout: 10s

@@ -1,0 +1,6 @@
+project_id              = "replace-with-your-project"
+allow_billable_resources = false
+region                  = "us-central1"
+zones                   = { primary = "us-central1-a", secondary = "us-central1-b" }
+operator_cidrs          = ["203.0.113.10/32"] # Replace with YOUR trusted public IP.
+enable_public_ingress   = false

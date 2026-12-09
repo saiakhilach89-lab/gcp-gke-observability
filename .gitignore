@@ -1,0 +1,17 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!terraform.tfvars.example
+crash.log
+.generated/
+__pycache__/
+*.pyc
+.venv/
+.env
+evidence/*.png
+evidence/*.log
+evidence/*.txt
+evidence/*.json
+!evidence/README.md

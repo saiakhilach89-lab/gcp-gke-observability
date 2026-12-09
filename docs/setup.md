@@ -1,0 +1,178 @@
+# Setup, deployment and verification
+
+## Prerequisites and cost
+
+Use PowerShell 7.4+, Python 3.12+, Docker with Linux containers, and these
+Google/Kubernetes tools on `PATH`: `gcloud`, Terraform 1.6+, `kubectl`,
+`gke-gcloud-auth-plugin`, Helm 3, and `bq`. The authenticated Google identity
+must have permission to enable project APIs, create the listed network/GKE/
+Artifact Registry/BigQuery/Logging/IAM resources, and attach project IAM
+bindings. Check the project's quotas and policies as well.
+
+This is not a free deployment. Two GKE clusters and their VM nodes/disks,
+Cloud NAT and load balancers can produce recurring costs. BigQuery and Cloud
+Logging incur usage costs too. Do not apply unless the project owner approves
+the estimated charges. Terraform requires explicit `allow_billable_resources
+= true`; it is not a free-tier switch or budget cap. Set billing alerts in
+Cloud Billing independently.
+
+The repository does not choose a project or operator IP on your behalf.
+Authenticate and verify the intended project:
+
+```powershell
+gcloud auth login
+gcloud auth list
+gcloud projects describe YOUR_PROJECT_ID --format="value(projectId)"
+gcloud billing projects describe YOUR_PROJECT_ID
+```
+
+Confirm billing is enabled. Copy the example configuration, then set the
+project ID and a narrow, trusted public IPv4 CIDR (normally `YOUR_PUBLIC_IP/32`):
+
+```powershell
+Copy-Item terraform\terraform.tfvars.example terraform\terraform.tfvars
+notepad terraform\terraform.tfvars
+```
+
+Keep `enable_public_ingress = false` for an internal-only lab. For public
+endpoints, set it to `true` after reviewing the additional load-balancer
+charges. Only set `allow_billable_resources = true` after cost approval.
+Never commit `terraform.tfvars`, Terraform state, generated credentials or
+secret values.
+
+## Provision infrastructure
+
+Run commands from the repository root. Inspect the complete plan before
+applying; do not approve an unexpected project, region, resource or cost.
+
+```powershell
+terraform -chdir=terraform init
+terraform -chdir=terraform fmt -check
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan -out=tfplan
+terraform -chdir=terraform show tfplan
+terraform -chdir=terraform apply tfplan
+terraform -chdir=terraform output -json deployment
+```
+
+Terraform creates two zonal clusters in `us-central1` by default, a VPC,
+subnets, NAT, Artifact Registry, IAM identities, a Secret Manager secret,
+BigQuery dataset and the Logging sink. No secret value is created. If your
+organization disallows public control-plane endpoints, this sample's operator
+workflow needs adaptation before deployment.
+
+## Build and deploy apps
+
+Build and push the Linux image; the script records and deploys an immutable
+registry digest:
+
+```powershell
+./scripts/Build-Image.ps1
+./scripts/Deploy-Apps.ps1
+```
+
+The app and ingress manifests use generated files under ignored
+`.generated\`. Each cluster has independent app deployments. The ingress is
+applied only when `enable_public_ingress` is true. When enabled, the public
+HTTP API routes are `/api/catalog` (storefront) and `/api/quote` (checkout).
+The sample has no TLS configuration; do not send sensitive data to it.
+
+## Install monitoring and generate data
+
+```powershell
+./scripts/Install-Observability.ps1
+./scripts/Send-Traffic.ps1
+```
+
+The Helm chart installs Prometheus and Grafana in `monitoring` on primary and
+Prometheus on secondary. Grafana reads secondary metrics over the private
+load balancer. The dashboard JSON is loaded as a Grafana dashboard ConfigMap.
+No Grafana service is exposed publicly.
+
+Generate real app logs with the traffic job, then wait for Cloud Logging sink
+delivery and table discovery. Initialize the normalized view after the
+`stdout` sink table exists:
+
+```powershell
+./scripts/Initialize-BigQuery.ps1
+```
+
+This operation fails explicitly if the raw table does not yet exist; rerun
+after verifying that real requests have reached Cloud Logging. The view and
+dashboard queries only include the last seven days. The sink does not backfill
+logs from before it was created.
+
+## Access Grafana
+
+Select the primary kube context and use a local-only port forward:
+
+```powershell
+$project = "YOUR_PROJECT_ID"
+$zone = "us-central1-a"
+$cluster = "gke-observe-primary"
+gcloud container clusters get-credentials $cluster --zone $zone --project $project
+kubectl -n monitoring port-forward svc/grafana 3000:80
+```
+
+Open `http://localhost:3000` in a browser. The chart's default admin password
+is provisioned as a Kubernetes Secret. Retrieve it locally using the
+chart-generated Grafana admin Secret name in the `monitoring` namespace; do
+not paste it into chat, source control, or screenshots. Change the password
+after first login. The exact secret name can be found with:
+
+```powershell
+kubectl -n monitoring get secrets -l app.kubernetes.io/name=grafana
+```
+
+If the chart's generated secret contains `admin-password`, retrieve it in
+your private local terminal (the command prints the password there):
+
+```powershell
+$secretName = kubectl -n monitoring get secrets `
+  -l app.kubernetes.io/name=grafana `
+  -o jsonpath='{.items[0].metadata.name}'
+$encoded = kubectl -n monitoring get secret $secretName `
+  -o jsonpath='{.data.admin-password}'
+[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encoded))
+```
+
+Do not capture that terminal output in evidence or share it. The first panel
+depends on the BigQuery view and asynchronous log export. Prometheus panels
+require traffic and enough scrape history. An empty panel does not establish
+zero errors or healthy telemetry.
+
+## Verification and evidence
+
+Run deployment checks after the apps, monitoring, and BigQuery view are ready:
+
+```powershell
+./scripts/Test-Deployment.ps1
+```
+
+The script checks two available replicas per app and active HPA metrics on
+both clusters, queries recent BigQuery request counts, and checks public API
+responses only when public ingress is enabled. Capture a real Grafana
+screenshot/export and the script-generated verification output only after
+successful deployment; keep project identifiers and secrets out of public
+artifacts. `evidence\README.md` records the status of evidence in this checkout.
+
+Standalone BigQuery queries and the field mapping are in
+[`../bigquery/README.md`](../bigquery/README.md) and
+[`../bigquery/queries.sql`](../bigquery/queries.sql). Dashboard SQL and
+PromQL are embedded in `observability\dashboard.json`.
+
+## Cleanup
+
+Review the destroy plan first. Terraform state is local and should be treated
+as sensitive:
+
+```powershell
+terraform -chdir=terraform plan -destroy -out=destroy.tfplan
+terraform -chdir=terraform show destroy.tfplan
+terraform -chdir=terraform apply destroy.tfplan
+```
+
+The BigQuery dataset uses `delete_contents_on_destroy = false`; sink data may
+prevent clean removal. Export or retain any required evidence before
+destroying. Verify remaining billable resources in the GCP Console afterward.
+

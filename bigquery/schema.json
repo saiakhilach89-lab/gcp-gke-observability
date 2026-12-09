@@ -1,0 +1,11 @@
+[
+  {"name": "timestamp", "type": "TIMESTAMP", "mode": "NULLABLE"},
+  {"name": "cluster_name", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "namespace_name", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "pod_name", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "app", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "method", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "route", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "status", "type": "INTEGER", "mode": "NULLABLE"},
+  {"name": "duration_ms", "type": "FLOAT", "mode": "NULLABLE"}
+]
