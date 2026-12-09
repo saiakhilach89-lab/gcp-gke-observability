@@ -1,7 +1,10 @@
 #Requires -Version 7.4
 param([Parameter(Mandatory)][string] $ProjectId)
 . (Join-Path $PSScriptRoot 'Common.ps1')
-Assert-Tools @('gcloud', 'terraform', 'kubectl', 'docker', 'helm', 'bq', 'python', 'gke-gcloud-auth-plugin')
+Assert-Tools @('gcloud', 'terraform', 'kubectl', 'docker', 'helm', 'bq', 'python')
+if (-not (Get-Command 'gke-gcloud-auth-plugin' -ErrorAction SilentlyContinue)) {
+    Write-Warning 'gke-gcloud-auth-plugin not found; kubectl will use scripts\Get-GkeToken.ps1. Install it from an elevated Google Cloud SDK Shell: gcloud components install gke-gcloud-auth-plugin'
+}
 
 $accounts = @(& gcloud auth list '--filter=status:ACTIVE' '--format=value(account)')
 if ($accounts.Count -ne 1 -or [string]::IsNullOrWhiteSpace($accounts[0])) {
