@@ -9,6 +9,11 @@ must have permission to enable project APIs, create the listed network/GKE/
 Artifact Registry/BigQuery/Logging/IAM resources, and attach project IAM
 bindings. Check the project's quotas and policies as well.
 
+If the GKE auth plugin is missing, install it with
+`gcloud components install gke-gcloud-auth-plugin`. When the Cloud SDK is
+installed under `Program Files`, open Cloud SDK Shell with administrator
+privileges for this component installation.
+
 This is not a free deployment. Two GKE clusters and their VM nodes/disks,
 Cloud NAT and load balancers can produce recurring costs. BigQuery and Cloud
 Logging incur usage costs too. Do not apply unless the project owner approves

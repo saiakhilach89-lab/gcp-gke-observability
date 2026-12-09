@@ -1,9 +1,9 @@
 resource "google_bigquery_dataset" "logs" {
-  dataset_id                 = replace("${var.name}_logs", "-", "_")
-  location                   = var.region
+  dataset_id                  = replace("${var.name}_logs", "-", "_")
+  location                    = var.region
   default_table_expiration_ms = 604800000
-  delete_contents_on_destroy = false
-  depends_on                 = [google_project_service.api]
+  delete_contents_on_destroy  = false
+  depends_on                  = [google_project_service.api]
 }
 
 resource "google_logging_project_sink" "apps" {

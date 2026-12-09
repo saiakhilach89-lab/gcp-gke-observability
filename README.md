@@ -9,9 +9,12 @@ clusters' Prometheus metrics and the shared BigQuery log dataset.
 
 **Status:** source deliverables only. No cloud resources have been provisioned,
 no endpoint has been verified, and no cloud telemetry or screenshot is claimed.
-The local Python app tests pass. Cloud deployment is blocked because `gcloud`,
-Terraform, Helm, `bq` and `gke-gcloud-auth-plugin` are not installed, and no
-GCP project was selected. See [evidence status](evidence/README.md).
+The supplied GCP project ID is verified and billing is enabled. The local app
+tests, Terraform validation, and Linux container build pass. A Terraform plan
+proposes 43 additions and no changes/deletions; it was not applied. The GKE
+auth plugin could not be installed without elevated permissions. No endpoint,
+dashboard telemetry or BigQuery results are claimed. See
+[evidence status](evidence/README.md).
 
 **This is not a free-tier deployment.** Two GKE clusters, their nodes/disks,
 Cloud NAT, public ingress and the private metrics load balancer can incur

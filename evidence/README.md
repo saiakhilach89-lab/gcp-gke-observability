@@ -1,12 +1,16 @@
 # Deployment evidence
 
-**Current status: not deployed; no cloud evidence exists.**
+**Current status: project verified, not deployed; no cloud evidence exists.**
 
-This checkout contains source/configuration deliverables only. No GCP project
-was selected or provisioned, and no app endpoint, Grafana dashboard
-screenshot/export, BigQuery query result or cloud telemetry has been verified.
-Do not treat the dashboard JSON as a screenshot or claim the architecture is
-running.
+The supplied GCP project ID was verified and billing is enabled. No resources
+have been provisioned, and no app endpoint, Grafana dashboard screenshot/export,
+BigQuery query result or cloud telemetry has been verified. Do not treat the
+dashboard JSON as a screenshot or claim the architecture is running.
+
+A Terraform plan was generated for review: **43 resources to add, 0 to change,
+0 to destroy**. The plan was not applied. It is a resource-change plan, not a
+price estimate or spending cap. The operator authorized using existing credits
+only; no out-of-pocket spend or resource provisioning was authorized.
 
 After an approved deployment, place only genuine, reviewed evidence here:
 

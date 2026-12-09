@@ -9,11 +9,11 @@ locals {
   ])
   clusters = {
     primary = {
-      node_cidr = "10.10.0.0/20", pod_cidr = "10.20.0.0/16"
+      node_cidr    = "10.10.0.0/20", pod_cidr = "10.20.0.0/16"
       service_cidr = "10.30.0.0/20", master_cidr = "172.16.0.0/28"
     }
     secondary = {
-      node_cidr = "10.40.0.0/20", pod_cidr = "10.50.0.0/16"
+      node_cidr    = "10.40.0.0/20", pod_cidr = "10.50.0.0/16"
       service_cidr = "10.60.0.0/20", master_cidr = "172.16.0.16/28"
     }
   }
@@ -146,8 +146,8 @@ resource "google_container_cluster" "lab" {
       }
     }
   }
-  datapath_provider = "ADVANCED_DATAPATH"
-  logging_service   = "logging.googleapis.com/kubernetes"
+  datapath_provider  = "ADVANCED_DATAPATH"
+  logging_service    = "logging.googleapis.com/kubernetes"
   monitoring_service = "monitoring.googleapis.com/kubernetes"
   logging_config {
     enable_components = ["SYSTEM_COMPONENTS", "WORKLOADS"]
@@ -172,10 +172,10 @@ resource "google_container_cluster" "lab" {
 }
 
 resource "google_container_node_pool" "apps" {
-  for_each = local.clusters
-  name     = "apps"
-  cluster  = google_container_cluster.lab[each.key].name
-  location = var.zones[each.key]
+  for_each   = local.clusters
+  name       = "apps"
+  cluster    = google_container_cluster.lab[each.key].name
+  location   = var.zones[each.key]
   node_count = 2
   autoscaling {
     min_node_count = 2
