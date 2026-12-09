@@ -18,5 +18,10 @@ output "deployment" {
     enable_public_ingress   = var.enable_public_ingress
     ingress_names           = { for key, address in google_compute_global_address.ingress : key => address.name }
     ingress_ips             = { for key, address in google_compute_global_address.ingress : key => address.address }
+    https_hosts             = { for key, address in google_compute_global_address.ingress : key => "${replace(address.address, ".", "-")}.sslip.io" }
+    cloud_armor_policy      = var.enable_cloud_armor ? google_compute_security_policy.edge[0].name : ""
+    managed_prometheus      = var.enable_managed_prometheus
+    binauthz_attestor       = var.enable_binary_authorization ? google_binary_authorization_attestor.ci[0].name : ""
+    binauthz_kms_key        = var.enable_binary_authorization ? data.google_kms_crypto_key_version.attestor[0].name : ""
   }
 }

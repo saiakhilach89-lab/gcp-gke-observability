@@ -1,0 +1,15 @@
+NAME                                                        DIRECTION  PRIORITY  SOURCE_RANGES                                                 ALLOW                         DENY  ENABLE
+default-allow-icmp                                          INGRESS    65534     0.0.0.0/0                                                     icmp                                False
+default-allow-internal                                      INGRESS    65534     10.128.0.0/9                                                  tcp:0-65535,udp:0-65535,icmp        False
+default-allow-rdp                                           INGRESS    65534     0.0.0.0/0                                                     tcp:3389                            False
+default-allow-ssh                                           INGRESS    65534     0.0.0.0/0                                                     tcp:22                              False
+gke-gke-observe-primary-beb2b3ae-all                        INGRESS    1000      10.20.0.0/16                                                  icmp,esp,ah,sctp,tcp,udp            False
+gke-gke-observe-primary-beb2b3ae-vms                        INGRESS    1000      10.10.0.0/20                                                  udp:1-65535,icmp,tcp:1-65535        False
+gke-gke-observe-secondary-f7081ccc-all                      INGRESS    1000      10.50.0.0/16                                                  ah,sctp,tcp,udp,icmp,esp            False
+gke-gke-observe-secondary-f7081ccc-vms                      INGRESS    1000      10.40.0.0/20                                                  udp:1-65535,icmp,tcp:1-65535        False
+gke-observe-deny-ingress                                    INGRESS    65000     0.0.0.0/0                                                                                   all   True
+gke-observe-lb-health                                       INGRESS    1000      130.211.0.0/22,35.191.0.0/16                                  tcp:8080                            False
+k8s-fw-l7--00d69da9ebe2d99a                                 INGRESS    1000      35.191.0.0/16,130.211.0.0/22                                  tcp:8080                            False
+k8s-fw-l7--67c18d24bac401e2                                 INGRESS    1000      130.211.0.0/22,35.191.0.0/16                                  tcp:8080                            False
+k8s2-e7xn87hq-l4-shared-hc-fw                               INGRESS    999       130.211.0.0/22,35.191.0.0/16,209.85.152.0/22,209.85.204.0/22  tcp:10256                           False
+k8s2-e7xn87hq-monitoring-observability-prometheus-u0ejr582  INGRESS    1000      10.10.0.0/20,10.20.0.0/16                                     tcp:8080,tcp:9090                   False

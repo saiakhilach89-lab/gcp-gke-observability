@@ -8,10 +8,13 @@ budgets, probes and network policies. A primary Grafana instance reads both
 clusters' Prometheus metrics and the shared BigQuery log dataset.
 
 **Status: deployed and verified on GCP** (project `project-986b600f-aa8f-48af-96d`).
-Both clusters are running, and both apps serve HTTP 200 on public ingress:
-`http://136.82.122.179/api/catalog` (primary) and
-`http://34.120.204.112/api/catalog` (secondary). Logs reach BigQuery, and
-Grafana shows live data for all panels. See
+Both clusters are running, and both apps serve HTTP 200 over Google-managed
+HTTPS on public ingress: `https://136-82-122-179.sslip.io/api/catalog` (primary)
+and `https://34-120-204-112.sslip.io/api/catalog` (secondary). Plain HTTP on
+`136.82.122.179` and `34.120.204.112` also works. Logs reach BigQuery, and
+Grafana shows live data for all panels. Cloud Trace, Cloud Profiler, Error
+Reporting, Managed Prometheus, uptime checks, private Cloud DNS, VPC flow logs
+and an enforced Binary Authorization policy are live too. See
 [assignment evidence](evidence/README.md) for screenshots, BigQuery results,
 and [the real troubleshooting incident](docs/troubleshooting.md).
 The environment keeps billing hourly until it is destroyed.
@@ -22,7 +25,8 @@ charges. BigQuery, logging and Artifact Registry also have usage limits.
 The GKE free-tier credit does not make this architecture free. Terraform
 refuses to create it unless `allow_billable_resources = true`. If zero spend
 is mandatory, keep this as a source/local application lab; do not apply it.
-Cloud Armor and Binary Authorization are intentionally not provisioned.
+Cloud Armor is implemented in Terraform (`enable_cloud_armor`) but disabled:
+free-trial projects have a `SECURITY_POLICY_RULES` quota of 0.
 
 | Deliverable | Location |
 |---|---|
@@ -38,7 +42,8 @@ Cloud Armor and Binary Authorization are intentionally not provisioned.
 | Architecture diagram | [PNG](docs/architecture-diagram.png) |
 | Full assessment report (Word) | [GKE-Observability-Assessment-Report.docx](docs/GKE-Observability-Assessment-Report.docx) |
 
-Local application (Python 3.12+, no third-party runtime dependencies):
+Local application (Python 3.12+; the only runtime dependency is the optional
+Cloud Profiler agent, vendored into the image at build time):
 
 ```powershell
 python -m unittest discover -s app -p "test_*.py" -v

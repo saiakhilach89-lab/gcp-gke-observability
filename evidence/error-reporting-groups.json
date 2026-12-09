@@ -1,0 +1,89 @@
+{
+  "errorGroupStats": [
+    {
+      "group": {
+        "name": "projects/project-986b600f-aa8f-48af-96d/groups/CLns1-bh74eDpgE",
+        "groupId": "CLns1-bh74eDpgE",
+        "resolutionStatus": "OPEN"
+      },
+      "count": "31",
+      "firstSeenTime": "2026-12-09T19:47:27Z",
+      "lastSeenTime": "2026-12-09T19:53:42Z",
+      "affectedServices": [
+        {
+          "service": "k8s_pods",
+          "resourceType": "k8s_pod"
+        }
+      ],
+      "numAffectedServices": 1,
+      "representative": {
+        "eventTime": "2026-12-09T19:53:39Z",
+        "serviceContext": {
+          "service": "k8s_pods",
+          "resourceType": "k8s_pod"
+        },
+        "message": "MountVolume.SetUp failed for volume \"rules-secret\" : secret \"rules\" not found"
+      }
+    },
+    {
+      "group": {
+        "name": "projects/project-986b600f-aa8f-48af-96d/groups/CJnOtciylYOLeQ",
+        "groupId": "CJnOtciylYOLeQ",
+        "resolutionStatus": "OPEN"
+      },
+      "count": "21",
+      "firstSeenTime": "2026-12-09T12:21:12Z",
+      "lastSeenTime": "2026-12-09T20:16:53Z",
+      "affectedServices": [
+        {
+          "service": "k8s_pods",
+          "resourceType": "k8s_pod"
+        }
+      ],
+      "numAffectedServices": 1,
+      "representative": {
+        "eventTime": "2026-12-09T20:05:42Z",
+        "serviceContext": {
+          "service": "k8s_pods",
+          "resourceType": "k8s_pod"
+        },
+        "message": "Readiness probe failed: Get \"http://10.20.1.21:8080/readyz\": dial tcp 10.20.1.21:8080: connect: connection refused"
+      }
+    },
+    {
+      "group": {
+        "name": "projects/project-986b600f-aa8f-48af-96d/groups/CMi3iv_anuitngE",
+        "groupId": "CMi3iv_anuitngE",
+        "resolutionStatus": "OPEN"
+      },
+      "count": "6",
+      "firstSeenTime": "2026-12-09T20:15:25.713016Z",
+      "lastSeenTime": "2026-12-09T20:15:26Z",
+      "affectedServices": [
+        {
+          "service": "storefront",
+          "version": "ea55e3a9ec3c",
+          "resourceType": "k8s_container"
+        }
+      ],
+      "numAffectedServices": 1,
+      "representative": {
+        "eventTime": "2026-12-09T20:15:25.713016Z",
+        "serviceContext": {
+          "service": "storefront",
+          "version": "ea55e3a9ec3c",
+          "resourceType": "k8s_container"
+        },
+        "message": "Traceback (most recent call last):\n  File \"/app/server.py\", line 286, in do_GET\n    status, content_type, payload = self.route(path)\n                                    ^^^^^^^^^^^^^^^^\n  File \"/app/server.py\", line 272, in route\n    raise RuntimeError(\"intentional lab error\")\nRuntimeError: intentional lab error\n",
+        "context": {
+          "httpRequest": {
+            "method": "GET",
+            "url": "/demo/error",
+            "responseStatusCode": 500
+          }
+        }
+      }
+    }
+  ],
+  "timeRangeBegin": "2026-12-09T19:17:27Z"
+}

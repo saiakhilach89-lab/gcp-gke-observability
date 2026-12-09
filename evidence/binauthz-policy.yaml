@@ -1,0 +1,15 @@
+admissionWhitelistPatterns:
+- namePattern: docker.io/grafana/*
+- namePattern: quay.io/kiwigrid/*
+- namePattern: quay.io/prometheus/*
+- namePattern: quay.io/prometheus-operator/*
+- namePattern: registry.k8s.io/kube-state-metrics/*
+defaultAdmissionRule:
+  enforcementMode: ENFORCED_BLOCK_AND_AUDIT_LOG
+  evaluationMode: REQUIRE_ATTESTATION
+  requireAttestationsBy:
+  - projects/project-986b600f-aa8f-48af-96d/attestors/gke-observe-built-by-ci
+etag: '"hWuVA1eRW72d"'
+globalPolicyEvaluationMode: ENABLE
+name: projects/project-986b600f-aa8f-48af-96d/policy
+updateTime: '2026-12-09T20:43:43.245919Z'

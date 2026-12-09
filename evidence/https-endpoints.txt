@@ -1,0 +1,4 @@
+https://136-82-122-179.sslip.io/api/catalog -> 200
+https://136-82-122-179.sslip.io/api/order -> 200
+https://34-120-204-112.sslip.io/api/catalog -> 200
+https://34-120-204-112.sslip.io/api/order -> 200

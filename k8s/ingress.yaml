@@ -9,6 +9,12 @@ spec:
     checkIntervalSec: 10
   timeoutSec: 30
 ---
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata: {name: web, namespace: apps}
+spec:
+  domains: [__HTTPS_HOST__]
+---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -18,6 +24,7 @@ metadata:
     kubernetes.io/ingress.class: gce
     kubernetes.io/ingress.global-static-ip-name: __INGRESS_NAME__
     kubernetes.io/ingress.allow-http: "true"
+    networking.gke.io/managed-certificates: web
 spec:
   rules:
     - http:

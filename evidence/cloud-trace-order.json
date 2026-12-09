@@ -1,0 +1,50 @@
+{
+  "projectId": "project-986b600f-aa8f-48af-96d",
+  "traceId": "a495d8c8b9cd080a6ca96a066e4bb260",
+  "spans": [
+    {
+      "spanId": "2481603736405133058",
+      "kind": "RPC_SERVER",
+      "name": "storefront GET /api/order",
+      "startTime": "2026-12-09T20:12:57.403729Z",
+      "endTime": "2026-12-09T20:12:57.493477Z",
+      "parentSpanId": "6885170746614555923",
+      "labels": {
+        "/http/method": "GET",
+        "gcp.project_id": "project-986b600f-aa8f-48af-96d",
+        "/http/status_code": "200",
+        "/http/route": "/api/order",
+        "/component": "storefront"
+      }
+    },
+    {
+      "spanId": "16494956139321798203",
+      "kind": "RPC_CLIENT",
+      "name": "storefront -> checkout GET /api/quote",
+      "startTime": "2026-12-09T20:12:57.403819Z",
+      "endTime": "2026-12-09T20:12:57.493153Z",
+      "parentSpanId": "2481603736405133058",
+      "labels": {
+        "/http/status_code": "200",
+        "/http/method": "GET",
+        "gcp.project_id": "project-986b600f-aa8f-48af-96d",
+        "/http/url": "http://checkout.apps.svc.cluster.local/api/quote"
+      }
+    },
+    {
+      "spanId": "4866325712907867386",
+      "kind": "RPC_SERVER",
+      "name": "checkout GET /api/quote",
+      "startTime": "2026-12-09T20:12:57.490977Z",
+      "endTime": "2026-12-09T20:12:57.491564Z",
+      "parentSpanId": "16494956139321798203",
+      "labels": {
+        "/http/method": "GET",
+        "/http/status_code": "200",
+        "/http/route": "/api/quote",
+        "gcp.project_id": "project-986b600f-aa8f-48af-96d",
+        "/component": "checkout"
+      }
+    }
+  ]
+}

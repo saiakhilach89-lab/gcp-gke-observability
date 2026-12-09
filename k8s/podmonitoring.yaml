@@ -1,0 +1,10 @@
+apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata: {name: web, namespace: apps}
+spec:
+  selector:
+    matchLabels: {tier: web}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 60s

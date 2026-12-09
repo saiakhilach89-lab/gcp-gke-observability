@@ -1,0 +1,72 @@
+[
+  {
+    "timestamp": "2026-12-09T20:19:09.399120485Z",
+    "src": "35.191.249.49",
+    "dest": "10.20.0.19",
+    "port": 8080,
+    "subnet": null
+  },
+  {
+    "timestamp": "2026-12-09T20:19:09.399120485Z",
+    "src": "10.20.0.19",
+    "dest": "35.191.249.49",
+    "port": 56128,
+    "subnet": "gke-gke-observe-primary-apps-a02468cc-413q"
+  },
+  {
+    "timestamp": "2026-12-09T20:19:09.399120485Z",
+    "src": "10.20.0.19",
+    "dest": "35.191.249.49",
+    "port": 57774,
+    "subnet": "gke-gke-observe-primary-apps-a02468cc-413q"
+  },
+  {
+    "timestamp": "2026-12-09T20:19:09.399120485Z",
+    "src": "10.20.0.19",
+    "dest": "35.191.79.227",
+    "port": 51080,
+    "subnet": "gke-gke-observe-primary-apps-a02468cc-413q"
+  },
+  {
+    "timestamp": "2026-12-09T20:19:04.269605196Z",
+    "src": "172.16.0.2",
+    "dest": "10.20.0.5",
+    "port": 50676,
+    "subnet": null
+  },
+  {
+    "timestamp": "2026-12-09T20:19:04.269605196Z",
+    "src": "10.20.0.5",
+    "dest": "172.16.0.2",
+    "port": 8132,
+    "subnet": "gke-gke-observe-primary-apps-a02468cc-413q"
+  },
+  {
+    "timestamp": "2026-12-09T20:18:57.505177022Z",
+    "src": "35.191.249.54",
+    "dest": "10.20.1.27",
+    "port": 8080,
+    "subnet": null
+  },
+  {
+    "timestamp": "2026-12-09T20:18:57.505177022Z",
+    "src": "10.20.1.26",
+    "dest": "10.20.0.4",
+    "port": 53,
+    "subnet": "gke-gke-observe-primary-apps-a02468cc-xlcw"
+  },
+  {
+    "timestamp": "2026-12-09T20:18:56.990559564Z",
+    "src": "35.191.249.49",
+    "dest": "10.20.0.19",
+    "port": 8080,
+    "subnet": null
+  },
+  {
+    "timestamp": "2026-12-09T20:18:54.548420049Z",
+    "src": "199.36.153.8",
+    "dest": "10.10.0.4",
+    "port": 33582,
+    "subnet": null
+  }
+]

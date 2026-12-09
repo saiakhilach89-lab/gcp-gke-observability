@@ -1,6 +1,8 @@
 locals {
   apis = toset([
     "artifactregistry.googleapis.com", "bigquery.googleapis.com",
+    "cloudprofiler.googleapis.com", "cloudtrace.googleapis.com",
+    "clouderrorreporting.googleapis.com", "dns.googleapis.com",
     "cloudresourcemanager.googleapis.com", "compute.googleapis.com",
     "container.googleapis.com", "iam.googleapis.com",
     "iamcredentials.googleapis.com", "logging.googleapis.com",
@@ -56,6 +58,14 @@ resource "google_compute_subnetwork" "cluster" {
   network                  = google_compute_network.lab.id
   ip_cidr_range            = each.value.node_cidr
   private_ip_google_access = true
+  dynamic "log_config" {
+    for_each = var.enable_flow_logs ? [1] : []
+    content {
+      aggregation_interval = "INTERVAL_10_MIN"
+      flow_sampling        = 0.1
+      metadata             = "INCLUDE_ALL_METADATA"
+    }
+  }
   secondary_ip_range {
     range_name    = "pods"
     ip_cidr_range = each.value.pod_cidr
@@ -82,6 +92,14 @@ resource "google_compute_subnetwork" "ops" {
   network                  = google_compute_network.lab.id
   ip_cidr_range            = "10.80.0.0/24"
   private_ip_google_access = true
+  dynamic "log_config" {
+    for_each = var.enable_flow_logs ? [1] : []
+    content {
+      aggregation_interval = "INTERVAL_10_MIN"
+      flow_sampling        = 0.1
+      metadata             = "INCLUDE_ALL_METADATA"
+    }
+  }
 }
 
 resource "google_compute_router" "lab" {
@@ -171,7 +189,7 @@ resource "google_container_cluster" "lab" {
   monitoring_config {
     enable_components = ["SYSTEM_COMPONENTS"]
     managed_prometheus {
-      enabled = false
+      enabled = var.enable_managed_prometheus
     }
   }
   addons_config {
@@ -180,7 +198,14 @@ resource "google_container_cluster" "lab" {
     }
   }
   enable_shielded_nodes = true
+  dynamic "binary_authorization" {
+    for_each = var.enable_binary_authorization ? [1] : []
+    content {
+      evaluation_mode = "PROJECT_SINGLETON_POLICY_ENFORCE"
+    }
+  }
   depends_on = [
+    google_binary_authorization_policy.project,
     google_project_iam_member.node_roles,
     google_artifact_registry_repository_iam_member.node_pull,
     google_compute_router_nat.egress,

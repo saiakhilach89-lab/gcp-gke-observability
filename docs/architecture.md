@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart LR
-  user([Client]) --> lb1[Global HTTP LB<br/>primary static IP]
-  user --> lb2[Global HTTP LB<br/>secondary static IP]
+  user([Client]) -->|HTTPS, managed cert| lb1[Global HTTPS LB<br/>primary static IP]
+  user -->|HTTPS, managed cert| lb2[Global HTTPS LB<br/>secondary static IP]
   subgraph project[GCP project]
     subgraph vpc[Custom VPC, private subnets, Cloud NAT]
       subgraph primary[GKE primary, zonal private nodes]
@@ -40,6 +40,12 @@ flowchart LR
     ar[Artifact Registry] -->|immutable image digest| primary
     ar -->|immutable image digest| secondary
     sm[Secret Manager] -.->|IAM access binding| apps[Application GSA]
+    store1 & check1 & store2 & check2 -->|spans, profiles, error events| ops[Cloud Trace / Profiler / Error Reporting]
+    store1 & check1 & store2 & check2 -->|PodMonitoring| gmp[Managed Prometheus]
+    bin[Binary Authorization + KMS attestor] -.->|admission| primary
+    bin -.->|admission| secondary
+    uptime[Uptime checks] --> lb1
+    uptime --> lb2
   end
 ```
 
@@ -63,10 +69,23 @@ NAT, public load balancers, BigQuery and logging can incur charges. The GKE
 free-tier credit does not make the overall system free. Review current GCP
 pricing and quotas for the selected region before consenting.
 
-Cloud Armor, Binary Authorization, Multi-Cluster Ingress, Managed Prometheus
-and HTTPS are not provisioned. They are intentionally out of this lab's
-minimal cost-conscious implementation; HTTPS additionally requires a domain
-and certificate configuration. Per-cluster ingress does not provide automatic
-cross-cluster failover. See [requirements traceability](requirements-traceability.md)
-for every write-up item and its status (done, partial or skipped).
+Cloud Armor is implemented in Terraform (`enable_cloud_armor`: OWASP SQLi/XSS
+preconfigured rules plus per-IP rate limiting, attached via BackendConfig) but
+is disabled because this free-trial project has a `SECURITY_POLICY_RULES` quota
+of 0. Multi-Cluster Ingress needs a GKE Enterprise fleet, so each cluster has
+its own global LB and there is no automatic cross-cluster failover. See
+[requirements traceability](requirements-traceability.md) for every write-up
+item and its status (done, partial or skipped).
+
+## Operations add-ons
+
+| Area | Choice |
+|---|---|
+| HTTPS | A Google-managed certificate (`ManagedCertificate web`) per cluster terminates TLS at the global LB. No domain is owned, so hostnames use `sslip.io` wildcard DNS, which maps `A-B-C-D.sslip.io` to the IP. |
+| Cloud DNS | Private zone `googleapis.com.` sends Google API traffic to `private.googleapis.com` (199.36.153.8/30). Private zone `gke-observe.internal.` names the east-west Prometheus internal LB. |
+| Tracing | The app parses W3C `traceparent` and the LB's `X-Cloud-Trace-Context`, creates SERVER/CLIENT spans (storefront `/api/order` calls checkout `/api/quote`), exports them to the Cloud Trace v2 API, and writes `logging.googleapis.com/trace` into each log line for log-trace correlation. |
+| Profiling and errors | The Cloud Profiler agent (CPU and wall time) runs in every pod. Unhandled exceptions are logged as `ReportedErrorEvent` JSON with a stack trace, which Error Reporting groups automatically. |
+| Metrics | Google Managed Prometheus is enabled with a `PodMonitoring` for the apps, alongside the in-cluster Prometheus that feeds Grafana. Four uptime checks probe each app on each LB every 5 minutes, with an alert policy. |
+| Network telemetry | VPC flow logs (10-minute aggregation, 10% sampling) on the cluster and ops subnets, plus a logged deny-all ingress firewall rule. |
+| Supply chain | Binary Authorization project policy enforced on both clusters: images need an attestation from `gke-observe-built-by-ci`, signed with a Cloud KMS EC P-256 key by `scripts/Attest-Image.ps1` (called from `Build-Image.ps1`). GKE system images are exempt through the Google global policy; the pinned upstream Grafana/Prometheus images are allowlisted. Rolled out in dry-run first, then enforced. |
 

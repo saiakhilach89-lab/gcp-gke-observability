@@ -68,3 +68,37 @@ variable "enable_public_ingress" {
   default     = false
   description = "Reserve two billable global IPs and allow public ingress installation."
 }
+
+variable "enable_cloud_armor" {
+  type        = bool
+  default     = false
+  description = "Attach a Cloud Armor policy (about USD 5/month plus USD 1/rule). Free-trial projects have a SECURITY_POLICY_RULES quota of 0, so this is off by default."
+}
+
+variable "enable_managed_prometheus" {
+  type        = bool
+  default     = true
+  description = "Enable Google Cloud Managed Service for Prometheus (billed per ingested sample)."
+}
+
+variable "enable_flow_logs" {
+  type        = bool
+  default     = true
+  description = "Enable sampled VPC Flow Logs on the cluster and ops subnets."
+}
+
+variable "enable_binary_authorization" {
+  description = "Create a KMS-backed attestor and project Binary Authorization policy and evaluate it on both clusters."
+  type        = bool
+  default     = true
+}
+
+variable "binauthz_enforcement_mode" {
+  description = "DRYRUN_AUDIT_LOG_ONLY (log violations) or ENFORCED_BLOCK_AND_AUDIT_LOG (block unattested images)."
+  type        = string
+  default     = "ENFORCED_BLOCK_AND_AUDIT_LOG"
+  validation {
+    condition     = contains(["DRYRUN_AUDIT_LOG_ONLY", "ENFORCED_BLOCK_AND_AUDIT_LOG"], var.binauthz_enforcement_mode)
+    error_message = "Use DRYRUN_AUDIT_LOG_ONLY or ENFORCED_BLOCK_AND_AUDIT_LOG."
+  }
+}

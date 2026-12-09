@@ -24,6 +24,11 @@ metadata:
 data:
   PORT: "8080"
   ENABLE_DEMO_ERRORS: "false"
+  GOOGLE_CLOUD_PROJECT: __PROJECT_ID__
+  APP_VERSION: __APP_VERSION__
+  ENABLE_TRACING: "true"
+  ENABLE_PROFILER: "true"
+  CHECKOUT_URL: http://checkout.apps.svc.cluster.local
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -41,6 +46,7 @@ spec:
       labels: {app: storefront, tier: web}
     spec:
       serviceAccountName: web
+      volumes: [{name: tmp, emptyDir: {sizeLimit: 64Mi}}]
       terminationGracePeriodSeconds: 30
       securityContext:
         runAsNonRoot: true
@@ -62,12 +68,13 @@ spec:
           env:
             - {name: APP_NAME, value: storefront}
           resources:
-            requests: {cpu: 100m, memory: 64Mi}
-            limits: {cpu: 500m, memory: 128Mi}
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 256Mi}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: {drop: ["ALL"]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
           startupProbe:
             httpGet: {path: /healthz, port: http}
             failureThreshold: 12
@@ -95,6 +102,7 @@ spec:
       labels: {app: checkout, tier: web}
     spec:
       serviceAccountName: web
+      volumes: [{name: tmp, emptyDir: {sizeLimit: 64Mi}}]
       terminationGracePeriodSeconds: 30
       securityContext:
         runAsNonRoot: true
@@ -116,12 +124,13 @@ spec:
           env:
             - {name: APP_NAME, value: checkout}
           resources:
-            requests: {cpu: 100m, memory: 64Mi}
-            limits: {cpu: 500m, memory: 128Mi}
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 256Mi}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities: {drop: ["ALL"]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
           startupProbe:
             httpGet: {path: /healthz, port: http}
             failureThreshold: 12

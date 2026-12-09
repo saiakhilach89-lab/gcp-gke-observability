@@ -1,0 +1,6 @@
+Cloud Armor (terraform/operations.tf, enable_cloud_armor=true) failed on this free-trial project:
+Error: Quota 'SECURITY_POLICY_RULES' exceeded. Limit: 0.0 globally.
+
+gcloud compute project-info describe (captured 2026-12-10 02:17:38Z):
+SECURITY_POLICY_RULES: limit=0 usage=0
+SECURITY_POLICY_CEVAL_RULES: limit=0 usage=0

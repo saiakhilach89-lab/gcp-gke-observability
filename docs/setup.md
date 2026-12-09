@@ -67,25 +67,42 @@ Terraform creates two zonal clusters in `us-central1` by default, a VPC,
 subnets (including load-balancer proxy-only and ops subnets), NAT, Artifact Registry,
 IAM identities (including Dev/Ops/SRE/CI-CD persona roles), a Secret Manager secret,
 two BigQuery datasets and two Logging sinks (application request logs and GKE
-control-plane/node/cluster logs). No secret value is created. If your
+control-plane/node/cluster logs). It also creates private Cloud DNS zones,
+uptime checks with an alert policy, VPC flow logs, a logged deny-all firewall
+rule, Trace/Profiler IAM for the app identity, and a Binary Authorization
+policy with a KMS-backed attestor. Optional toggles are `enable_cloud_armor`
+(default false; needs non-zero `SECURITY_POLICY_RULES` quota),
+`enable_managed_prometheus`, `enable_flow_logs` and
+`enable_binary_authorization`. No secret value is created. If your
 organization disallows public control-plane endpoints, this sample's operator
 workflow needs adaptation before deployment.
 
 ## Build and deploy apps
 
-Build and push the Linux image; the script records and deploys an immutable
-registry digest:
+Build and push the Linux image. The script pre-downloads the Python wheels on
+the host (Docker builds may not reach PyPI), records the immutable registry
+digest and, when Binary Authorization is enabled, signs it with the KMS
+attestor through `scripts/Attest-Image.ps1`. Unattested images are rejected
+by the enforced policy:
 
 ```powershell
 ./scripts/Build-Image.ps1
 ./scripts/Deploy-Apps.ps1
 ```
 
+To roll Binary Authorization out gradually, first apply with
+`binauthz_enforcement_mode = "DRYRUN_AUDIT_LOG_ONLY"`. Then check Cloud Audit
+Logs for `imagepolicywebhook.image-policy.k8s.io/overridden-verification-result`
+labels before switching to the default `ENFORCED_BLOCK_AND_AUDIT_LOG`.
+
 The app and ingress manifests use generated files under ignored
 `.generated\`. Each cluster has independent app deployments. The ingress is
 applied only when `enable_public_ingress` is true. When enabled, the public
-HTTP API routes are `/api/catalog` (storefront) and `/api/quote` (checkout).
-The sample has no TLS configuration; do not send sensitive data to it.
+API routes are `/api/catalog` (storefront), `/api/quote` (checkout) and
+`/api/order` (storefront calling checkout, which produces a distributed trace). A
+Google-managed certificate for `<ip-with-dashes>.sslip.io` (output
+`https_hosts`) becomes Active 15–60 minutes after the first deployment. After
+that, the same routes are served over HTTPS.
 
 ## Install monitoring and generate data
 
@@ -185,6 +202,8 @@ terraform -chdir=terraform apply destroy.tfplan
 ```
 
 The BigQuery dataset uses `delete_contents_on_destroy = false`; sink data may
-prevent clean removal. Export or retain any required evidence before
+prevent clean removal. Cloud KMS key rings cannot be deleted. Destroy schedules
+the attestor key version for destruction, which leaves only a free, empty key
+ring behind. Export or retain any required evidence before
 destroying. Verify remaining billable resources in the GCP Console afterward.
 

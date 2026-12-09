@@ -54,6 +54,25 @@ was created by `scripts\Initialize-BigQuery.ps1`. The queries in
 sent to `/demo/error` (all HTTP 500), then the variable was removed. After the
 revert, `/demo/error` returned 404.
 
+## Operations add-ons (resolved previously skipped items)
+
+All captured live from the deployed project:
+
+| Item | Evidence | Observed result |
+|---|---|---|
+| HTTPS (Google-managed certificate) | [https-endpoints.txt](https-endpoints.txt) | `ManagedCertificate web` is Active on both clusters. `https://136-82-122-179.sslip.io` and `https://34-120-204-112.sslip.io` return 200 for `/api/catalog` and `/api/order`. |
+| Cloud Trace | [cloud-trace-order.json](cloud-trace-order.json) | One trace for `/api/order`: LB span → storefront SERVER → storefront CLIENT → checkout SERVER |
+| Cloud Profiler | [cloud-profiler-profiles.json](cloud-profiler-profiles.json) | CPU and WALL profiles for `checkout` and `storefront` |
+| Error Reporting | [error-reporting-groups.json](error-reporting-groups.json) | Group "RuntimeError: intentional lab error", service `storefront`, count 6. This was a labelled exercise: `ENABLE_DEMO_ERRORS` was set temporarily, then reverted. The file also lists two older `k8s_pods` groups. |
+| Managed Prometheus | [managed-prometheus-query.json](managed-prometheus-query.json) | PromQL `sum by (cluster, app) (rate(http_server_requests_total[5m]))` returns 4 series (2 apps × 2 clusters) |
+| Uptime checks | [uptime-check-results.txt](uptime-check-results.txt) | 4 checks, `check_passed=true` from usa-virginia, usa-oregon and usa-iowa |
+| Private Cloud DNS | [private-google-dns-records.json](private-google-dns-records.json) | `*.googleapis.com` CNAME to `private.googleapis.com` (199.36.153.8–11) |
+| VPC flow logs | [vpc-flow-logs.json](vpc-flow-logs.json) | LB health-check flows and node traffic to 199.36.153.9:443 (private Google API VIP) |
+| Firewall | [firewall-rules.txt](firewall-rules.txt) | Logged deny-all ingress rule at priority 65000. No deny hits were observed because nodes have no external IPs. |
+| Binary Authorization (dry-run) | [binauthz-dryrun-before-attestation.json](binauthz-dryrun-before-attestation.json) | Before attestation, storefront pods were admitted but audit-logged: "No attestations found that were valid and signed by a key trusted by the attestor". After attestation, rollouts logged no violations. |
+| Binary Authorization (enforced) | [binauthz-policy.yaml](binauthz-policy.yaml), [binauthz-attestations.json](binauthz-attestations.json), [binauthz-enforcement-test.txt](binauthz-enforcement-test.txt) | `docker.io/library/nginx:1.27` was denied with `VIOLATES_POLICY` on both clusters. The attested app and the allowlisted Grafana/Prometheus images rolled out normally. |
+| Cloud Armor (blocked) | [cloud-armor-quota.txt](cloud-armor-quota.txt) | Apply failed: `SECURITY_POLICY_RULES` quota is 0 on this free-trial project |
+
 ## Verified locally (before cloud deployment)
 
 | Application | Browser screenshot | Observed API response |
@@ -67,7 +86,7 @@ revert, `/demo/error` returned 404.
 |---|---|---|
 | Two GKE clusters, network and security | [Terraform](../terraform), [architecture](../docs/architecture.md) | gke-clusters.json; 51 Terraform resources in state (after the gap-closure apply) |
 | Two applications, replicas and HPA | [k8s/apps.yaml](../k8s/apps.yaml) | deployments/HPA JSON for both clusters |
-| Accessible application endpoint | [k8s/ingress.yaml](../k8s/ingress.yaml) | Two global IPs, HTTP 200 screenshots |
+| Accessible application endpoint | [k8s/ingress.yaml](../k8s/ingress.yaml) | Two global IPs with managed HTTPS certificates; HTTP 200 screenshots and https-endpoints.txt |
 | Centralized logging and BigQuery export | [Sinks](../terraform/observability.tf), [schema](../bigquery/schema.json), [queries](../bigquery/queries.sql) | Query outputs above (app logs and GKE cluster logs) |
 | Grafana dashboard with at least 4 panels | [dashboard.json](../observability/dashboard.json) | Two live screenshots |
 | Troubleshooting scenario | [troubleshooting.md](../docs/troubleshooting.md) | Real Grafana CrashLoopBackOff and its fix |

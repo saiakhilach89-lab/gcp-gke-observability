@@ -1,0 +1,48 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "app": "checkout",
+          "cluster": "gke-observe-primary"
+        },
+        "value": [
+          1796847525.357,
+          "1.9566666666666668"
+        ]
+      },
+      {
+        "metric": {
+          "app": "storefront",
+          "cluster": "gke-observe-primary"
+        },
+        "value": [
+          1796847525.357,
+          "1.8800000000000001"
+        ]
+      },
+      {
+        "metric": {
+          "app": "checkout",
+          "cluster": "gke-observe-secondary"
+        },
+        "value": [
+          1796847525.357,
+          "1.22"
+        ]
+      },
+      {
+        "metric": {
+          "app": "storefront",
+          "cluster": "gke-observe-secondary"
+        },
+        "value": [
+          1796847525.357,
+          "1.2766666666666668"
+        ]
+      }
+    ]
+  }
+}

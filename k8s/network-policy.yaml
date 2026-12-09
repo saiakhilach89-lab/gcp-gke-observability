@@ -8,6 +8,8 @@ spec:
     - from:
         - namespaceSelector:
             matchLabels: {kubernetes.io/metadata.name: monitoring}
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: gmp-system}
       ports: [{protocol: TCP, port: 8080}]
     - from:
         - ipBlock: {cidr: 35.191.0.0/16}
@@ -20,6 +22,32 @@ spec:
       ports:
         - {protocol: UDP, port: 53}
         - {protocol: TCP, port: 53}
+    # GKE metadata server (Workload Identity tokens); 169.254.169.252:988 is
+    # where Dataplane V2 redirects metadata traffic.
     - to:
         - ipBlock: {cidr: 169.254.169.254/32}
       ports: [{protocol: TCP, port: 80}]
+    - to:
+        - ipBlock: {cidr: 169.254.169.252/32}
+      ports: [{protocol: TCP, port: 988}]
+    # Google APIs (Cloud Trace, Profiler) via private.googleapis.com from the private DNS zone.
+    - to:
+        - ipBlock: {cidr: 199.36.153.8/30}
+      ports: [{protocol: TCP, port: 443}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: storefront-to-checkout, namespace: apps}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app: storefront}
+      ports: [{protocol: TCP, port: 8080}]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app: checkout}
+      ports: [{protocol: TCP, port: 8080}]

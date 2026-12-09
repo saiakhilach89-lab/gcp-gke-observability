@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-12-09T20:36:14.423983Z",
+    "cluster": "gke-observe-primary",
+    "pod": "core/v1/namespaces/apps/pods/storefront-67f554547d-28tx8",
+    "dry_run": "true",
+    "verification": "'us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:ea55e3a9ec3ccc8e51991b62476b950db108adbb22399d42f4be80fb67ba4212' : Image us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:ea55e3a9ec3ccc8e51991b62476b950db108adbb22399d42f4be80fb67ba4212 denied by attestor projects/project-986b600f-aa8f-48af-96d/attestors/gke-observe-built-by-ci: No attestations found that were valid and signed by a key trusted by the attestor\n"
+  },
+  {
+    "timestamp": "2026-12-09T20:36:04.331956Z",
+    "cluster": "gke-observe-primary",
+    "pod": "core/v1/namespaces/apps/pods/storefront-67f554547d-jrmlf",
+    "dry_run": "true",
+    "verification": "'us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:ea55e3a9ec3ccc8e51991b62476b950db108adbb22399d42f4be80fb67ba4212' : Image us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:ea55e3a9ec3ccc8e51991b62476b950db108adbb22399d42f4be80fb67ba4212 denied by attestor projects/project-986b600f-aa8f-48af-96d/attestors/gke-observe-built-by-ci: No attestations found that were valid and signed by a key trusted by the attestor\n"
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "image": "us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:ea55e3a9ec3ccc8e51991b62476b950db108adbb22399d42f4be80fb67ba4212",
+  "publicKeyId": "//cloudkms.googleapis.com/v1/projects/project-986b600f-aa8f-48af-96d/locations/us-central1/keyRings/gke-observe-binauthz/cryptoKeys/attestor-signing/cryptoKeyVersions/1",
+  "created": "2026-12-09T20:39:04.190699Z"
+}
