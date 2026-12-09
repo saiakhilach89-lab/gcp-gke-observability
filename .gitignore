@@ -11,6 +11,8 @@ __pycache__/
 .venv/
 .env
 evidence/*.png
+!evidence/local-storefront.png
+!evidence/local-checkout.png
 evidence/*.log
 evidence/*.txt
 evidence/*.json

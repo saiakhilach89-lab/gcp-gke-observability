@@ -146,9 +146,7 @@ resource "google_container_cluster" "lab" {
       }
     }
   }
-  datapath_provider  = "ADVANCED_DATAPATH"
-  logging_service    = "logging.googleapis.com/kubernetes"
-  monitoring_service = "monitoring.googleapis.com/kubernetes"
+  datapath_provider = "ADVANCED_DATAPATH"
   logging_config {
     enable_components = ["SYSTEM_COMPONENTS", "WORKLOADS"]
   }
@@ -225,6 +223,7 @@ resource "google_compute_address" "secondary_metrics" {
 }
 
 resource "google_compute_global_address" "ingress" {
-  for_each = var.enable_public_ingress ? local.clusters : {}
-  name     = "${var.name}-${each.key}-web"
+  for_each   = var.enable_public_ingress ? local.clusters : {}
+  name       = "${var.name}-${each.key}-web"
+  depends_on = [google_project_service.api]
 }

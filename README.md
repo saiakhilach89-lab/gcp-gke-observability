@@ -13,8 +13,9 @@ The supplied GCP project ID is verified and billing is enabled. The local app
 tests, Terraform validation, and Linux container build pass. A Terraform plan
 proposes 43 additions and no changes/deletions; it was not applied. The GKE
 auth plugin could not be installed without elevated permissions. No endpoint,
-dashboard telemetry or BigQuery results are claimed. See
-[evidence status](evidence/README.md).
+dashboard telemetry or BigQuery results from GCP are claimed. See
+[assignment evidence](evidence/README.md) for local browser screenshots,
+observed API responses, and the remaining cloud checks.
 
 **This is not a free-tier deployment.** Two GKE clusters, their nodes/disks,
 Cloud NAT, public ingress and the private metrics load balancer can incur

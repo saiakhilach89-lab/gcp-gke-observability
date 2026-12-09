@@ -38,6 +38,8 @@ resource "google_service_account_iam_member" "grafana_workload" {
   service_account_id = google_service_account.grafana.name
   role               = "roles/iam.workloadIdentityUser"
   member             = "serviceAccount:${var.project_id}.svc.id.goog[monitoring/grafana]"
+  # The workload identity pool only exists after the first WI-enabled cluster is created.
+  depends_on = [google_container_cluster.lab]
 }
 
 resource "google_project_iam_member" "grafana_jobs" {
@@ -62,6 +64,7 @@ resource "google_service_account_iam_member" "apps_workload" {
   service_account_id = google_service_account.apps.name
   role               = "roles/iam.workloadIdentityUser"
   member             = "serviceAccount:${var.project_id}.svc.id.goog[apps/web]"
+  depends_on         = [google_container_cluster.lab]
 }
 
 resource "google_secret_manager_secret" "example" {

@@ -4,6 +4,22 @@
 deployment has been performed for this repository, so this document does not
 claim observed cloud logs, screenshots or a real incident.
 
+## Observed locally: storefront route sent to checkout
+
+With the apps running as separate Docker containers, sending
+`GET /api/catalog` directly to checkout returned HTTP 404 with
+`{"error":"not found"}`. Sending `GET /api/quote` to the same container
+returned HTTP 200 with `total_usd: 12.5` and `persisted: false`. The checkout
+container's JSON request logs independently showed `route: /api/catalog`
+with `status: 404`, followed by `route: /api/quote` with `status: 200`.
+
+To reproduce, start the image with `APP_NAME=checkout` and map port 8080 to
+a local loopback port. Query the two paths against that port and compare the
+results with `docker logs`. Use `/api/quote` for checkout; send
+`/api/catalog` to storefront. On GKE, compare the active ingress rules with
+`k8s/ingress.yaml` if requests reach the wrong service. This exercise validates
+application routing locally, not the GKE ingress.
+
 ## Scenario: BigQuery has no `stdout` table and the dashboard query fails
 
 **Symptom:** `scripts\Initialize-BigQuery.ps1` cannot find
@@ -31,7 +47,7 @@ logs. The normalized `request_logs` view is intentionally created only after
    ./scripts/Send-Traffic.ps1
    ```
 
-3. If ingress is enabled, inspect Cloud Logging for an app request matching
+3. Inspect Cloud Logging for an app request matching
    the sink filter. The matching record has `resource.type="k8s_container"`,
    namespace `apps`, log `stdout`, and `jsonPayload.event="http_request"`.
    Check sink writer access on the dataset if matching entries exist but
@@ -44,7 +60,8 @@ logs. The normalized `request_logs` view is intentionally created only after
    ./scripts/Initialize-BigQuery.ps1
    ```
 
-5. Run the request-count query in `bigquery\queries.sql`. Confirm rows exist
+5. Run `scripts\Test-Deployment.ps1`, which checks recent request counts.
+   Confirm rows exist
    for both cluster names and both apps before interpreting the Grafana panel.
 
 **Resolution:** Ensure traffic reaches the application, the sink filter
