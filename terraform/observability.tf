@@ -28,6 +28,33 @@ resource "google_bigquery_dataset_iam_member" "sink_writer" {
   member     = google_logging_project_sink.apps.writer_identity
 }
 
+resource "google_bigquery_dataset" "cluster_logs" {
+  dataset_id                  = replace("${var.name}_cluster_logs", "-", "_")
+  location                    = var.region
+  default_table_expiration_ms = 604800000
+  delete_contents_on_destroy  = false
+  depends_on                  = [google_project_service.api]
+}
+
+resource "google_logging_project_sink" "cluster" {
+  name                   = "${var.name}-cluster-logs"
+  destination            = "bigquery.googleapis.com/${google_bigquery_dataset.cluster_logs.id}"
+  unique_writer_identity = true
+  filter                 = <<-FILTER
+    resource.type=("k8s_cluster" OR "k8s_node" OR "k8s_control_plane_component")
+    (resource.labels.cluster_name="${var.name}-primary" OR resource.labels.cluster_name="${var.name}-secondary")
+  FILTER
+  bigquery_options {
+    use_partitioned_tables = true
+  }
+}
+
+resource "google_bigquery_dataset_iam_member" "cluster_sink_writer" {
+  dataset_id = google_bigquery_dataset.cluster_logs.dataset_id
+  role       = "roles/bigquery.dataEditor"
+  member     = google_logging_project_sink.cluster.writer_identity
+}
+
 resource "google_service_account" "grafana" {
   account_id   = "${var.name}-grafana"
   display_name = "Grafana keyless BigQuery reader"

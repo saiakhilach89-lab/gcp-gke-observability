@@ -1,0 +1,50 @@
+[
+  {
+    "cluster_name": "gke-observe-primary", 
+    "resource_type": "k8s_control_plane_component", 
+    "warnings_or_worse": "173", 
+    "window_start": "2026-12-09 18:00:00"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "resource_type": "k8s_control_plane_component", 
+    "warnings_or_worse": "129", 
+    "window_start": "2026-12-09 18:00:00"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "resource_type": "k8s_node", 
+    "warnings_or_worse": "18", 
+    "window_start": "2026-12-09 18:00:00"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "resource_type": "k8s_node", 
+    "warnings_or_worse": "19", 
+    "window_start": "2026-12-09 18:00:00"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "resource_type": "k8s_cluster", 
+    "warnings_or_worse": "4", 
+    "window_start": "2026-12-09 18:00:00"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "resource_type": "k8s_cluster", 
+    "warnings_or_worse": "2", 
+    "window_start": "2026-12-09 18:00:00"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "resource_type": "k8s_control_plane_component", 
+    "warnings_or_worse": "128", 
+    "window_start": "2026-12-09 17:50:00"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "resource_type": "k8s_control_plane_component", 
+    "warnings_or_worse": "1030", 
+    "window_start": "2026-12-09 17:50:00"
+  }
+]

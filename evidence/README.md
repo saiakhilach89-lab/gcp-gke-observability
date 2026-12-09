@@ -46,6 +46,8 @@ was created by `scripts\Initialize-BigQuery.ps1`. The queries in
 | 1. Error rate per minute | [bigquery-query1.json](bigquery-query1.json) | 28 rows; primary/storefront at 13:34 had 30 of 82 requests as 5xx (36.6%) |
 | 2. Latency p50/p95/p99 | [bigquery-query2.json](bigquery-query2.json) | Server-side p50 about 0.3 ms, p99 1.2 to 2.2 ms for all four pairs |
 | 3. Recent failures | [bigquery-query3.json](bigquery-query3.json) | 30 rows: `/demo/error` HTTP 500 from two storefront pods |
+| 4. GKE cluster logs by source/severity | [bigquery-query4-cluster-logs.json](bigquery-query4-cluster-logs.json) | Control plane (`apiserver`, `scheduler`, `controller-manager`), node (`kubelet`, `container-runtime`) and audit logs from both clusters |
+| 5. Cluster warnings per 10 minutes | [bigquery-query5-cluster-warnings.json](bigquery-query5-cluster-warnings.json) | Warning-or-worse counts by cluster and resource type |
 
 **Labelled exercise:** to give the error-rate panel and query 3 real data,
 `ENABLE_DEMO_ERRORS=true` was set on primary storefront. 30 requests were
@@ -66,9 +68,10 @@ revert, `/demo/error` returned 404.
 | Two GKE clusters, network and security | [Terraform](../terraform), [architecture](../docs/architecture.md) | gke-clusters.json; 43 Terraform resources applied |
 | Two applications, replicas and HPA | [k8s/apps.yaml](../k8s/apps.yaml) | deployments/HPA JSON for both clusters |
 | Accessible application endpoint | [k8s/ingress.yaml](../k8s/ingress.yaml) | Two global IPs, HTTP 200 screenshots |
-| Centralized logging and BigQuery export | [Sink](../terraform/observability.tf), [schema](../bigquery/schema.json), [queries](../bigquery/queries.sql) | Query outputs above |
+| Centralized logging and BigQuery export | [Sinks](../terraform/observability.tf), [schema](../bigquery/schema.json), [queries](../bigquery/queries.sql) | Query outputs above (app logs and GKE cluster logs) |
 | Grafana dashboard with at least 4 panels | [dashboard.json](../observability/dashboard.json) | Two live screenshots |
 | Troubleshooting scenario | [troubleshooting.md](../docs/troubleshooting.md) | Real Grafana CrashLoopBackOff and its fix |
+| Every other write-up item (done, partial or skipped) | [requirements-traceability.md](../docs/requirements-traceability.md) | n/a |
 
 No secrets, tokens or passwords are stored here. The JSON files contain
 project/resource identifiers and service-account emails only.

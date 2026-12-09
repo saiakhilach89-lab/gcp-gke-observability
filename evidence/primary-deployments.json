@@ -6,14 +6,14 @@
             "kind": "Deployment",
             "metadata": {
                 "annotations": {
-                    "deployment.kubernetes.io/revision": "1",
-                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"checkout\",\"namespace\":\"apps\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"checkout\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"checkout\",\"tier\":\"web\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_NAME\",\"value\":\"checkout\"},{\"name\":\"ENABLE_DEMO_ERRORS\",\"value\":\"false\"}],\"image\":\"us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:19d39c64d113c454cffa012322599ac915458e30794cbb2d23fb956024554bef\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/healthz\",\"port\":\"http\"},\"periodSeconds\":10},\"name\":\"web\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/readyz\",\"port\":\"http\"},\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":12,\"httpGet\":{\"path\":\"/healthz\",\"port\":\"http\"},\"periodSeconds\":5}}],\"securityContext\":{\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"serviceAccountName\":\"web\",\"terminationGracePeriodSeconds\":30,\"topologySpreadConstraints\":[{\"labelSelector\":{\"matchLabels\":{\"app\":\"checkout\"}},\"maxSkew\":1,\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"ScheduleAnyway\"}]}}}}\n"
+                    "deployment.kubernetes.io/revision": "2",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"checkout\",\"namespace\":\"apps\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"checkout\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"checkout\",\"tier\":\"web\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_NAME\",\"value\":\"checkout\"}],\"envFrom\":[{\"configMapRef\":{\"name\":\"web-config\"}}],\"image\":\"us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:19d39c64d113c454cffa012322599ac915458e30794cbb2d23fb956024554bef\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/healthz\",\"port\":\"http\"},\"periodSeconds\":10},\"name\":\"web\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/readyz\",\"port\":\"http\"},\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":12,\"httpGet\":{\"path\":\"/healthz\",\"port\":\"http\"},\"periodSeconds\":5}}],\"securityContext\":{\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"serviceAccountName\":\"web\",\"terminationGracePeriodSeconds\":30,\"topologySpreadConstraints\":[{\"labelSelector\":{\"matchLabels\":{\"app\":\"checkout\"}},\"maxSkew\":1,\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"ScheduleAnyway\"}]}}}}\n"
                 },
                 "creationTimestamp": "2026-12-09T12:21:07Z",
-                "generation": 1,
+                "generation": 2,
                 "name": "checkout",
                 "namespace": "apps",
-                "resourceVersion": "1796818878076367003",
+                "resourceVersion": "1796839536272463003",
                 "uid": "89af0240-81e2-4733-b0c8-8391c1c2c60f"
             },
             "spec": {
@@ -46,10 +46,13 @@
                                     {
                                         "name": "APP_NAME",
                                         "value": "checkout"
-                                    },
+                                    }
+                                ],
+                                "envFrom": [
                                     {
-                                        "name": "ENABLE_DEMO_ERRORS",
-                                        "value": "false"
+                                        "configMapRef": {
+                                            "name": "web-config"
+                                        }
                                     }
                                 ],
                                 "image": "us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:19d39c64d113c454cffa012322599ac915458e30794cbb2d23fb956024554bef",
@@ -160,14 +163,14 @@
                     },
                     {
                         "lastTransitionTime": "2026-12-09T12:21:07Z",
-                        "lastUpdateTime": "2026-12-09T12:21:18Z",
-                        "message": "ReplicaSet \"checkout-58d7fbcd84\" has successfully progressed.",
+                        "lastUpdateTime": "2026-12-09T18:05:05Z",
+                        "message": "ReplicaSet \"checkout-76786c5dc5\" has successfully progressed.",
                         "reason": "NewReplicaSetAvailable",
                         "status": "True",
                         "type": "Progressing"
                     }
                 ],
-                "observedGeneration": 1,
+                "observedGeneration": 2,
                 "readyReplicas": 2,
                 "replicas": 2,
                 "terminatingReplicas": 0,
@@ -179,14 +182,14 @@
             "kind": "Deployment",
             "metadata": {
                 "annotations": {
-                    "deployment.kubernetes.io/revision": "1",
-                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"storefront\",\"namespace\":\"apps\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"storefront\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"storefront\",\"tier\":\"web\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_NAME\",\"value\":\"storefront\"},{\"name\":\"ENABLE_DEMO_ERRORS\",\"value\":\"false\"}],\"image\":\"us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:19d39c64d113c454cffa012322599ac915458e30794cbb2d23fb956024554bef\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/healthz\",\"port\":\"http\"},\"periodSeconds\":10},\"name\":\"web\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/readyz\",\"port\":\"http\"},\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":12,\"httpGet\":{\"path\":\"/healthz\",\"port\":\"http\"},\"periodSeconds\":5}}],\"securityContext\":{\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"serviceAccountName\":\"web\",\"terminationGracePeriodSeconds\":30,\"topologySpreadConstraints\":[{\"labelSelector\":{\"matchLabels\":{\"app\":\"storefront\"}},\"maxSkew\":1,\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"ScheduleAnyway\"}]}}}}\n"
+                    "deployment.kubernetes.io/revision": "4",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"storefront\",\"namespace\":\"apps\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"storefront\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"storefront\",\"tier\":\"web\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_NAME\",\"value\":\"storefront\"}],\"envFrom\":[{\"configMapRef\":{\"name\":\"web-config\"}}],\"image\":\"us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:19d39c64d113c454cffa012322599ac915458e30794cbb2d23fb956024554bef\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/healthz\",\"port\":\"http\"},\"periodSeconds\":10},\"name\":\"web\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/readyz\",\"port\":\"http\"},\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":12,\"httpGet\":{\"path\":\"/healthz\",\"port\":\"http\"},\"periodSeconds\":5}}],\"securityContext\":{\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"serviceAccountName\":\"web\",\"terminationGracePeriodSeconds\":30,\"topologySpreadConstraints\":[{\"labelSelector\":{\"matchLabels\":{\"app\":\"storefront\"}},\"maxSkew\":1,\"topologyKey\":\"kubernetes.io/hostname\",\"whenUnsatisfiable\":\"ScheduleAnyway\"}]}}}}\n"
                 },
                 "creationTimestamp": "2026-12-09T12:21:06Z",
-                "generation": 1,
+                "generation": 4,
                 "name": "storefront",
                 "namespace": "apps",
-                "resourceVersion": "1796818877650847018",
+                "resourceVersion": "1796839535962751018",
                 "uid": "c2f78e36-d689-4d96-935b-750a5c6776b5"
             },
             "spec": {
@@ -219,10 +222,13 @@
                                     {
                                         "name": "APP_NAME",
                                         "value": "storefront"
-                                    },
+                                    }
+                                ],
+                                "envFrom": [
                                     {
-                                        "name": "ENABLE_DEMO_ERRORS",
-                                        "value": "false"
+                                        "configMapRef": {
+                                            "name": "web-config"
+                                        }
                                     }
                                 ],
                                 "image": "us-central1-docker.pkg.dev/project-986b600f-aa8f-48af-96d/gke-observe/web@sha256:19d39c64d113c454cffa012322599ac915458e30794cbb2d23fb956024554bef",
@@ -333,14 +339,14 @@
                     },
                     {
                         "lastTransitionTime": "2026-12-09T12:21:06Z",
-                        "lastUpdateTime": "2026-12-09T12:21:17Z",
-                        "message": "ReplicaSet \"storefront-59854d946d\" has successfully progressed.",
+                        "lastUpdateTime": "2026-12-09T18:05:05Z",
+                        "message": "ReplicaSet \"storefront-569d7d5679\" has successfully progressed.",
                         "reason": "NewReplicaSetAvailable",
                         "status": "True",
                         "type": "Progressing"
                     }
                 ],
-                "observedGeneration": 1,
+                "observedGeneration": 4,
                 "readyReplicas": 2,
                 "replicas": 2,
                 "terminatingReplicas": 0,

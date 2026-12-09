@@ -1,0 +1,240 @@
+[
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "22479", 
+    "log_id": "container.googleapis.com/apiserver", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "20917", 
+    "log_id": "container.googleapis.com/apiserver", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "1078", 
+    "log_id": "container.googleapis.com/controller-manager", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "1056", 
+    "log_id": "cloudaudit.googleapis.com/activity", 
+    "resource_type": "k8s_cluster", 
+    "severity": null
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "827", 
+    "log_id": "cloudaudit.googleapis.com/activity", 
+    "resource_type": "k8s_cluster", 
+    "severity": null
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "659", 
+    "log_id": "container.googleapis.com/apiserver", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "ERROR"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "578", 
+    "log_id": "container.googleapis.com/scheduler", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "496", 
+    "log_id": "container.googleapis.com/apiserver", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "328", 
+    "log_id": "container.googleapis.com/controller-manager", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "277", 
+    "log_id": "container.googleapis.com/scheduler", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "197", 
+    "log_id": "container.googleapis.com/apiserver", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "151", 
+    "log_id": "container-runtime", 
+    "resource_type": "k8s_node", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "143", 
+    "log_id": "container-runtime", 
+    "resource_type": "k8s_node", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "103", 
+    "log_id": "kubelet", 
+    "resource_type": "k8s_node", 
+    "severity": null
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "103", 
+    "log_id": "kubelet", 
+    "resource_type": "k8s_node", 
+    "severity": null
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "69", 
+    "log_id": "events", 
+    "resource_type": "k8s_cluster", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "50", 
+    "log_id": "container.googleapis.com/apiserver", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "ERROR"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "45", 
+    "log_id": "events", 
+    "resource_type": "k8s_cluster", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "31", 
+    "log_id": "container.googleapis.com/controller-manager", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "ERROR"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "24", 
+    "log_id": "container.googleapis.com/scheduler", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "ERROR"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "18", 
+    "log_id": "container.googleapis.com/controller-manager", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "ERROR"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "16", 
+    "log_id": "container-runtime", 
+    "resource_type": "k8s_node", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "16", 
+    "log_id": "container-runtime", 
+    "resource_type": "k8s_node", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "5", 
+    "log_id": "container.googleapis.com/cluster-autoscaler-visibility", 
+    "resource_type": "k8s_cluster", 
+    "severity": null
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "4", 
+    "log_id": "container.googleapis.com/cluster-autoscaler-visibility", 
+    "resource_type": "k8s_cluster", 
+    "severity": null
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "4", 
+    "log_id": "events", 
+    "resource_type": "k8s_cluster", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "3", 
+    "log_id": "container-runtime", 
+    "resource_type": "k8s_node", 
+    "severity": "ERROR"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "3", 
+    "log_id": "container.googleapis.com/scheduler", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "2", 
+    "log_id": "container-runtime", 
+    "resource_type": "k8s_node", 
+    "severity": "ERROR"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "2", 
+    "log_id": "container.googleapis.com/controller-manager", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "2", 
+    "log_id": "events", 
+    "resource_type": "k8s_node", 
+    "severity": "INFO"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "2", 
+    "log_id": "events", 
+    "resource_type": "k8s_cluster", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-secondary", 
+    "entries": "1", 
+    "log_id": "container.googleapis.com/controller-manager", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": "WARNING"
+  }, 
+  {
+    "cluster_name": "gke-observe-primary", 
+    "entries": "1", 
+    "log_id": "container.googleapis.com/apiserver", 
+    "resource_type": "k8s_control_plane_component", 
+    "severity": null
+  }
+]

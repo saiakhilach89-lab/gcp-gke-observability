@@ -31,7 +31,8 @@ Cloud Armor and Binary Authorization are intentionally not provisioned.
 | Deployments, HPA, ingress and network policy | [`k8s`](k8s) |
 | Grafana export (6 panels) and Helm values | [`observability`](observability) |
 | BigQuery schema, view and analysis queries | [`bigquery`](bigquery) |
-| Architecture diagram and design rationale | [Architecture](docs/architecture.md) |
+| Design decisions and rationale | [Architecture](docs/architecture.md) |
+| Requirement-by-requirement status | [Traceability](docs/requirements-traceability.md) |
 | Prerequisites, deployment, verification and cleanup | [Setup](docs/setup.md) |
 | Troubleshooting (real incident) | [Troubleshooting](docs/troubleshooting.md) |
 

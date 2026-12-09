@@ -43,7 +43,8 @@ notepad terraform\terraform.tfvars
 
 Keep `enable_public_ingress = false` for an internal-only lab. For public
 endpoints, set it to `true` after reviewing the additional load-balancer
-charges. Only set `allow_billable_resources = true` after cost approval.
+charges. Optionally set `team_members` to grant Dev, Ops, SRE or CI/CD
+principals their least-privilege roles (see `terraform\iam.tf`). Only set `allow_billable_resources = true` after cost approval.
 Never commit `terraform.tfvars`, Terraform state, generated credentials or
 secret values.
 
@@ -63,8 +64,10 @@ terraform -chdir=terraform output -json deployment
 ```
 
 Terraform creates two zonal clusters in `us-central1` by default, a VPC,
-subnets, NAT, Artifact Registry, IAM identities, a Secret Manager secret,
-BigQuery dataset and the Logging sink. No secret value is created. If your
+subnets (including load-balancer proxy-only and ops subnets), NAT, Artifact Registry,
+IAM identities (including Dev/Ops/SRE/CI-CD persona roles), a Secret Manager secret,
+two BigQuery datasets and two Logging sinks (application request logs and GKE
+control-plane/node/cluster logs). No secret value is created. If your
 organization disallows public control-plane endpoints, this sample's operator
 workflow needs adaptation before deployment.
 

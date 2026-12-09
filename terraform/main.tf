@@ -66,6 +66,24 @@ resource "google_compute_subnetwork" "cluster" {
   }
 }
 
+# Reserved for regional Envoy-based load balancers; no cost until a proxy LB uses it.
+resource "google_compute_subnetwork" "lb_proxy" {
+  name          = "${var.name}-lb-proxy"
+  region        = var.region
+  network       = google_compute_network.lab.id
+  ip_cidr_range = "10.70.0.0/23"
+  purpose       = "REGIONAL_MANAGED_PROXY"
+  role          = "ACTIVE"
+}
+
+resource "google_compute_subnetwork" "ops" {
+  name                     = "${var.name}-ops"
+  region                   = var.region
+  network                  = google_compute_network.lab.id
+  ip_cidr_range            = "10.80.0.0/24"
+  private_ip_google_access = true
+}
+
 resource "google_compute_router" "lab" {
   name    = var.name
   network = google_compute_network.lab.id
@@ -148,7 +166,7 @@ resource "google_container_cluster" "lab" {
   }
   datapath_provider = "ADVANCED_DATAPATH"
   logging_config {
-    enable_components = ["SYSTEM_COMPONENTS", "WORKLOADS"]
+    enable_components = ["SYSTEM_COMPONENTS", "WORKLOADS", "APISERVER", "SCHEDULER", "CONTROLLER_MANAGER"]
   }
   monitoring_config {
     enable_components = ["SYSTEM_COMPONENTS"]

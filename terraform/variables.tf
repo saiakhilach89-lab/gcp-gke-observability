@@ -53,6 +53,16 @@ variable "machine_type" {
   default = "e2-standard-2"
 }
 
+variable "team_members" {
+  type        = map(list(string))
+  default     = {}
+  description = "Optional IAM principals per persona (dev, ops, sre, cicd), e.g. group:sre@example.com."
+  validation {
+    condition     = alltrue([for k in keys(var.team_members) : contains(["dev", "ops", "sre", "cicd"], k)])
+    error_message = "team_members keys must be dev, ops, sre or cicd."
+  }
+}
+
 variable "enable_public_ingress" {
   type        = bool
   default     = false

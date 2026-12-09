@@ -16,6 +16,15 @@ metadata:
     iam.gke.io/gcp-service-account: __APP_GSA__
 automountServiceAccountToken: false
 ---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: apps
+data:
+  PORT: "8080"
+  ENABLE_DEMO_ERRORS: "false"
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -48,9 +57,10 @@ spec:
         - name: web
           image: __IMAGE__
           ports: [{name: http, containerPort: 8080}]
+          envFrom:
+            - configMapRef: {name: web-config}
           env:
             - {name: APP_NAME, value: storefront}
-            - {name: ENABLE_DEMO_ERRORS, value: "false"}
           resources:
             requests: {cpu: 100m, memory: 64Mi}
             limits: {cpu: 500m, memory: 128Mi}
@@ -101,9 +111,10 @@ spec:
         - name: web
           image: __IMAGE__
           ports: [{name: http, containerPort: 8080}]
+          envFrom:
+            - configMapRef: {name: web-config}
           env:
             - {name: APP_NAME, value: checkout}
-            - {name: ENABLE_DEMO_ERRORS, value: "false"}
           resources:
             requests: {cpu: 100m, memory: 64Mi}
             limits: {cpu: 500m, memory: 128Mi}
