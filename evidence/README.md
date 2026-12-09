@@ -42,7 +42,7 @@ was created by `scripts\Initialize-BigQuery.ps1`. The queries in
 
 | Query | Output | Highlights |
 |---|---|---|
-| Request counts by cluster/app | [bigquery-request-counts.json](bigquery-request-counts.json) | 122 to 131 requests for each of the four cluster/app pairs |
+| Request counts by cluster/app | [bigquery-request-counts.json](bigquery-request-counts.json) | Rows for all four cluster/app pairs; the latest 1-hour rerun shows 3 to 6 requests each (an earlier capture showed 122 to 131) |
 | 1. Error rate per minute | [bigquery-query1.json](bigquery-query1.json) | 28 rows; primary/storefront at 13:34 had 30 of 82 requests as 5xx (36.6%) |
 | 2. Latency p50/p95/p99 | [bigquery-query2.json](bigquery-query2.json) | Server-side p50 about 0.3 ms, p99 1.2 to 2.2 ms for all four pairs |
 | 3. Recent failures | [bigquery-query3.json](bigquery-query3.json) | 30 rows: `/demo/error` HTTP 500 from two storefront pods |
@@ -65,7 +65,7 @@ revert, `/demo/error` returned 404.
 
 | Assignment requirement | Deliverable | Live evidence |
 |---|---|---|
-| Two GKE clusters, network and security | [Terraform](../terraform), [architecture](../docs/architecture.md) | gke-clusters.json; 43 Terraform resources applied |
+| Two GKE clusters, network and security | [Terraform](../terraform), [architecture](../docs/architecture.md) | gke-clusters.json; 51 Terraform resources in state (after the gap-closure apply) |
 | Two applications, replicas and HPA | [k8s/apps.yaml](../k8s/apps.yaml) | deployments/HPA JSON for both clusters |
 | Accessible application endpoint | [k8s/ingress.yaml](../k8s/ingress.yaml) | Two global IPs, HTTP 200 screenshots |
 | Centralized logging and BigQuery export | [Sinks](../terraform/observability.tf), [schema](../bigquery/schema.json), [queries](../bigquery/queries.sql) | Query outputs above (app logs and GKE cluster logs) |

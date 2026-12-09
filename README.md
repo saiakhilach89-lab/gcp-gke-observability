@@ -35,6 +35,8 @@ Cloud Armor and Binary Authorization are intentionally not provisioned.
 | Requirement-by-requirement status | [Traceability](docs/requirements-traceability.md) |
 | Prerequisites, deployment, verification and cleanup | [Setup](docs/setup.md) |
 | Troubleshooting (real incident) | [Troubleshooting](docs/troubleshooting.md) |
+| Architecture diagram | [PNG](docs/architecture-diagram.png) |
+| Full assessment report (Word) | [GKE-Observability-Assessment-Report.docx](docs/GKE-Observability-Assessment-Report.docx) |
 
 Local application (Python 3.12+, no third-party runtime dependencies):
 
