@@ -21,7 +21,15 @@ function Get-LabConfig {
 function Get-LabContext($Config, [string] $Cluster) {
     & gcloud container clusters get-credentials $Config.cluster_names[$Cluster] `
         "--zone=$($Config.zones[$Cluster])" "--project=$($Config.project_id)" | Out-Host
-    return "gke_$($Config.project_id)_$($Config.zones[$Cluster])_$($Config.cluster_names[$Cluster])"
+    $context = "gke_$($Config.project_id)_$($Config.zones[$Cluster])_$($Config.cluster_names[$Cluster])"
+    if (-not (Get-Command 'gke-gcloud-auth-plugin' -ErrorAction SilentlyContinue)) {
+        # Fallback when the plugin cannot be installed (e.g. Cloud SDK under Program Files without admin).
+        $helper = Join-Path $PSScriptRoot 'Get-GkeToken.ps1'
+        & kubectl config set-credentials $context --exec-api-version=client.authentication.k8s.io/v1beta1 `
+            --exec-command=pwsh --exec-arg=-NoProfile --exec-arg=-File --exec-arg=$helper | Out-Host
+        & kubectl config set-credentials $context --exec-interactive-mode=Never | Out-Host
+    }
+    return $context
 }
 
 function Expand-LabTemplate([string] $RelativePath, [hashtable] $Tokens) {

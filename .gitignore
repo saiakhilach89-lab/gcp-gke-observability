@@ -13,7 +13,15 @@ __pycache__/
 evidence/*.png
 !evidence/local-storefront.png
 !evidence/local-checkout.png
+!evidence/grafana-dashboard-*.png
+!evidence/gke-*-endpoint-catalog.png
 evidence/*.log
 evidence/*.txt
+!evidence/primary-endpoints.txt
+!evidence/secondary-endpoints.txt
 evidence/*.json
+!evidence/bigquery-*.json
+!evidence/gke-clusters.json
+!evidence/primary-*.json
+!evidence/secondary-*.json
 !evidence/README.md

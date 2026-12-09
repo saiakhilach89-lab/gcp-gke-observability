@@ -1,0 +1,50 @@
+[
+  {
+    "currentMasterVersion": "1.36.4-gke.2377003",
+    "currentNodeCount": 2,
+    "location": "us-central1-a",
+    "loggingConfig": {
+      "componentConfig": {
+        "enableComponents": [
+          "SYSTEM_COMPONENTS",
+          "WORKLOADS"
+        ]
+      }
+    },
+    "name": "gke-observe-primary",
+    "privateClusterConfig": {
+      "enablePrivateNodes": true
+    },
+    "releaseChannel": {
+      "channel": "REGULAR"
+    },
+    "status": "RUNNING",
+    "workloadIdentityConfig": {
+      "workloadPool": "project-986b600f-aa8f-48af-96d.svc.id.goog"
+    }
+  },
+  {
+    "currentMasterVersion": "1.36.4-gke.2377003",
+    "currentNodeCount": 2,
+    "location": "us-central1-b",
+    "loggingConfig": {
+      "componentConfig": {
+        "enableComponents": [
+          "SYSTEM_COMPONENTS",
+          "WORKLOADS"
+        ]
+      }
+    },
+    "name": "gke-observe-secondary",
+    "privateClusterConfig": {
+      "enablePrivateNodes": true
+    },
+    "releaseChannel": {
+      "channel": "REGULAR"
+    },
+    "status": "RUNNING",
+    "workloadIdentityConfig": {
+      "workloadPool": "project-986b600f-aa8f-48af-96d.svc.id.goog"
+    }
+  }
+]

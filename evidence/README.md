@@ -1,52 +1,79 @@
 # Deployment evidence
 
-**Current status: project verified, not deployed; no cloud evidence exists.**
+**Status: deployed to GCP project `project-986b600f-aa8f-48af-96d` on
+2026-12-09 (UTC).** Everything below was captured from the live environment;
+nothing is simulated except the clearly labelled demo-error exercise.
 
-## Verified locally
+## Live GKE deployment
 
-Both applications ran in separate Linux containers bound to `127.0.0.1`.
-The storefront catalog and checkout quote endpoints each returned HTTP 200.
-These are browser captures of the running containers, not of GKE:
+| Evidence | File | Observed result |
+|---|---|---|
+| Two GKE clusters | [gke-clusters.json](gke-clusters.json) | `gke-observe-primary` (us-central1-a) and `gke-observe-secondary` (us-central1-b): `RUNNING`, 2 nodes each, private nodes, Workload Identity |
+| Public endpoint (primary) | [screenshot](gke-primary-endpoint-catalog.png), [URLs](primary-endpoints.txt) | `http://136.82.122.179/api/catalog` and `/api/quote` returned HTTP 200 |
+| Public endpoint (secondary) | [screenshot](gke-secondary-endpoint-catalog.png), [URLs](secondary-endpoints.txt) | `http://34.120.204.112/api/catalog` and `/api/quote` returned HTTP 200 |
+| Replicas | [primary](primary-deployments.json), [secondary](secondary-deployments.json) | storefront and checkout each have 2/2 available replicas on both clusters |
+| HPA | [primary](primary-hpa.json), [secondary](secondary-hpa.json) | min 2 / max 5, CPU target 60%, `ScalingActive=True` (about 1% CPU at capture) |
+| In-cluster traffic | `scripts\Send-Traffic.ps1` output | "Verified 240 successful HTTP requests" on each cluster |
+| `scripts\Test-Deployment.ps1` | console output | "Replica/HPA and BigQuery checks passed" |
+
+## Grafana dashboard (live data)
+
+The 6-panel dashboard ([export](../observability/dashboard.json)) was captured
+through `kubectl port-forward`. Grafana data-source health checks returned OK
+for `Prometheus-primary`, `Prometheus-secondary` (cross-cluster internal load
+balancer) and `BigQuery` (Workload Identity).
+
+| Metrics cluster | Screenshot |
+|---|---|
+| Primary | ![Grafana primary](grafana-dashboard-primary.png) |
+| Secondary | ![Grafana secondary](grafana-dashboard-secondary.png) |
+
+Panels: BigQuery 5xx error rate, pod restarts by namespace, latency
+p50/p95/p99, CPU utilization, memory utilization and request throughput.
+The 5xx spike at 13:34 UTC comes from the labelled demo-error exercise below.
+The `monitoring` restart curve on the primary cluster is the real Grafana
+CrashLoopBackOff described in [troubleshooting](../docs/troubleshooting.md).
+
+## BigQuery log analysis (real results)
+
+The sink table `stdout` was created by Cloud Logging. The `request_logs` view
+was created by `scripts\Initialize-BigQuery.ps1`. The queries in
+[`bigquery/queries.sql`](../bigquery/queries.sql) were run against the past hour:
+
+| Query | Output | Highlights |
+|---|---|---|
+| Request counts by cluster/app | [bigquery-request-counts.json](bigquery-request-counts.json) | 122 to 131 requests for each of the four cluster/app pairs |
+| 1. Error rate per minute | [bigquery-query1.json](bigquery-query1.json) | 28 rows; primary/storefront at 13:34 had 30 of 82 requests as 5xx (36.6%) |
+| 2. Latency p50/p95/p99 | [bigquery-query2.json](bigquery-query2.json) | Server-side p50 about 0.3 ms, p99 1.2 to 2.2 ms for all four pairs |
+| 3. Recent failures | [bigquery-query3.json](bigquery-query3.json) | 30 rows: `/demo/error` HTTP 500 from two storefront pods |
+
+**Labelled exercise:** to give the error-rate panel and query 3 real data,
+`ENABLE_DEMO_ERRORS=true` was set on primary storefront. 30 requests were
+sent to `/demo/error` (all HTTP 500), then the variable was removed. After the
+revert, `/demo/error` returned 404.
+
+## Verified locally (before cloud deployment)
 
 | Application | Browser screenshot | Observed API response |
 |---|---|---|
-| Storefront | [Open screenshot](local-storefront.png) | `GET /api/catalog`: HTTP 200, SKU `demo-1` priced at `$12.50` |
-| Checkout | [Open screenshot](local-checkout.png) | `GET /api/quote`: HTTP 200, total `$12.50`, `persisted: false` |
+| Storefront | [local-storefront.png](local-storefront.png) | `GET /api/catalog`: HTTP 200 |
+| Checkout | [local-checkout.png](local-checkout.png) | `GET /api/quote`: HTTP 200 |
 
-See [the troubleshooting exercise](../docs/troubleshooting.md) for an
-observed routing failure and recovery. The containers were stopped after capture.
+## Requirement checklist
 
-## GCP status
-
-The supplied GCP project ID was verified and billing is enabled. No resources
-have been provisioned, and no app endpoint, Grafana dashboard screenshot/export,
-BigQuery query result or cloud telemetry has been verified. Do not treat the
-dashboard JSON as a screenshot or claim the architecture is running.
-
-A Terraform plan was generated for review: **43 resources to add, 0 to change,
-0 to destroy**. The plan was not applied. It is a resource-change plan, not a
-price estimate or spending cap. The local configuration now has
-`allow_billable_resources = false` again so an accidental apply is blocked.
-The spending limit is existing credits only; no resources were created.
-
-| Assignment requirement | Repository deliverable | Live evidence still needed |
+| Assignment requirement | Deliverable | Live evidence |
 |---|---|---|
-| Two GKE clusters, network and security | [Terraform](../terraform) and [architecture](../docs/architecture.md) | Cluster status and configuration |
-| Two applications, replicas and HPA | [Kubernetes workloads](../k8s/apps.yaml); local API checks above | Available replicas and active HPA metrics on both clusters |
-| Accessible public demo endpoint | [Ingress rules](../k8s/ingress.yaml) | Public IPs and successful requests to both API routes |
-| Centralized logs and BigQuery export | [Logging sink](../terraform/observability.tf), [view schema](../bigquery/schema.json), and [sample queries](../bigquery/queries.sql) | Exported request counts and real query results |
-| Grafana dashboard | [Six-panel dashboard export](../observability/dashboard.json), including all requested metrics | Screenshot showing live data |
-| Setup, design decisions and troubleshooting | [Setup](../docs/setup.md), [design](../docs/architecture.md), and [observed local routing exercise](../docs/troubleshooting.md) | Cloud troubleshooting exercise has not been run |
+| Two GKE clusters, network and security | [Terraform](../terraform), [architecture](../docs/architecture.md) | gke-clusters.json; 43 Terraform resources applied |
+| Two applications, replicas and HPA | [k8s/apps.yaml](../k8s/apps.yaml) | deployments/HPA JSON for both clusters |
+| Accessible application endpoint | [k8s/ingress.yaml](../k8s/ingress.yaml) | Two global IPs, HTTP 200 screenshots |
+| Centralized logging and BigQuery export | [Sink](../terraform/observability.tf), [schema](../bigquery/schema.json), [queries](../bigquery/queries.sql) | Query outputs above |
+| Grafana dashboard with at least 4 panels | [dashboard.json](../observability/dashboard.json) | Two live screenshots |
+| Troubleshooting scenario | [troubleshooting.md](../docs/troubleshooting.md) | Real Grafana CrashLoopBackOff and its fix |
 
-After an approved deployment, place only genuine, reviewed evidence here:
+No secrets, tokens or passwords are stored here. The JSON files contain
+project/resource identifiers and service-account emails only.
 
-- The endpoint URLs and a timestamped successful API check.
-- A Grafana screenshot/export showing the six panels with real data.
-- Sample BigQuery query output with project-sensitive identifiers reviewed.
-- The result of `scripts\Test-Deployment.ps1`.
-
-Redact account names, tokens, secret values, and other sensitive information.
-The deployment verification script writes generated JSON output into this
-directory. Generated output is ignored except for the two reviewed local
-screenshots above.
-
+**Cost note:** the environment is still running at the user's request and
+bills hourly against the project's credits. Remove it with
+`terraform destroy -var-file .\terraform.tfvars` from `terraform\` (see
+[setup](../docs/setup.md)).

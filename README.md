@@ -7,15 +7,14 @@ Kubernetes manifests provide two replicas per application, HPA, disruption
 budgets, probes and network policies. A primary Grafana instance reads both
 clusters' Prometheus metrics and the shared BigQuery log dataset.
 
-**Status:** source deliverables only. No cloud resources have been provisioned,
-no endpoint has been verified, and no cloud telemetry or screenshot is claimed.
-The supplied GCP project ID is verified and billing is enabled. The local app
-tests, Terraform validation, and Linux container build pass. A Terraform plan
-proposes 43 additions and no changes/deletions; it was not applied. The GKE
-auth plugin could not be installed without elevated permissions. No endpoint,
-dashboard telemetry or BigQuery results from GCP are claimed. See
-[assignment evidence](evidence/README.md) for local browser screenshots,
-observed API responses, and the remaining cloud checks.
+**Status: deployed and verified on GCP** (project `project-986b600f-aa8f-48af-96d`).
+Both clusters are running, and both apps serve HTTP 200 on public ingress:
+`http://136.82.122.179/api/catalog` (primary) and
+`http://34.120.204.112/api/catalog` (secondary). Logs reach BigQuery, and
+Grafana shows live data for all panels. See
+[assignment evidence](evidence/README.md) for screenshots, BigQuery results,
+and [the real troubleshooting incident](docs/troubleshooting.md).
+The environment keeps billing hourly until it is destroyed.
 
 **This is not a free-tier deployment.** Two GKE clusters, their nodes/disks,
 Cloud NAT, public ingress and the private metrics load balancer can incur
@@ -34,7 +33,7 @@ Cloud Armor and Binary Authorization are intentionally not provisioned.
 | BigQuery schema, view and analysis queries | [`bigquery`](bigquery) |
 | Architecture diagram and design rationale | [Architecture](docs/architecture.md) |
 | Prerequisites, deployment, verification and cleanup | [Setup](docs/setup.md) |
-| Reproducible troubleshooting exercise | [Troubleshooting](docs/troubleshooting.md) |
+| Troubleshooting (real incident) | [Troubleshooting](docs/troubleshooting.md) |
 
 Local application (Python 3.12+, no third-party runtime dependencies):
 

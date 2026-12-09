@@ -1,0 +1,2 @@
+http://136.82.122.179/api/catalog
+http://136.82.122.179/api/quote

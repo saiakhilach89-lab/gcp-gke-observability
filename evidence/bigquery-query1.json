@@ -1,0 +1,226 @@
+[
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 12:45:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 12:50:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 12:51:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 12:53:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 12:54:00", 
+    "requests": "3", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 12:56:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 12:59:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 12:59:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:05:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:10:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:10:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:23:00", 
+    "requests": "33", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:23:00", 
+    "requests": "32", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:24:00", 
+    "requests": "88", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:24:00", 
+    "requests": "88", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:25:00", 
+    "requests": "59", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:25:00", 
+    "requests": "59", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:26:00", 
+    "requests": "62", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:26:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:26:00", 
+    "requests": "62", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:26:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:27:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:32:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:32:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:32:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:32:00", 
+    "requests": "1", 
+    "server_errors": "0"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "36.58536585365854", 
+    "minute": "2026-12-09 13:34:00", 
+    "requests": "82", 
+    "server_errors": "30"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "error_percent": "0.0", 
+    "minute": "2026-12-09 13:35:00", 
+    "requests": "9", 
+    "server_errors": "0"
+  }
+]

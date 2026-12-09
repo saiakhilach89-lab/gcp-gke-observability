@@ -1,0 +1,2 @@
+http://34.120.204.112/api/catalog
+http://34.120.204.112/api/quote

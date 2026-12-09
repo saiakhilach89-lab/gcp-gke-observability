@@ -12,7 +12,9 @@ bindings. Check the project's quotas and policies as well.
 If the GKE auth plugin is missing, install it with
 `gcloud components install gke-gcloud-auth-plugin`. When the Cloud SDK is
 installed under `Program Files`, open Cloud SDK Shell with administrator
-privileges for this component installation.
+privileges for this component installation. If that is not possible, the
+scripts fall back automatically to `scripts\Get-GkeToken.ps1`, a kubectl
+exec-credential helper that uses `gcloud auth print-access-token`.
 
 This is not a free deployment. Two GKE clusters and their VM nodes/disks,
 Cloud NAT and load balancers can produce recurring costs. BigQuery and Cloud
@@ -86,6 +88,8 @@ The sample has no TLS configuration; do not send sensitive data to it.
 
 ```powershell
 ./scripts/Install-Observability.ps1
+# If GitHub release downloads are blocked, pass a previously downloaded chart:
+# ./scripts/Install-Observability.ps1 -ChartPath "$env:TEMP\helm\repository\kube-prometheus-stack-94.6.0.tgz"
 ./scripts/Send-Traffic.ps1
 ```
 

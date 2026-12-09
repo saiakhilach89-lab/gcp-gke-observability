@@ -1,10 +1,16 @@
 #Requires -Version 7.4
-param([string] $ChartVersion = '94.6.0')
+param([string] $ChartVersion = '94.6.0', [string] $ChartPath)
 . (Join-Path $PSScriptRoot 'Common.ps1')
 Assert-Tools @('gcloud', 'kubectl', 'helm')
 $config = Get-LabConfig
-& helm repo add prometheus-community https://prometheus-community.github.io/helm-charts --force-update
-& helm repo update prometheus-community
+if ($ChartPath) {
+    # Use a pre-downloaded chart archive when GitHub release downloads are unreachable.
+    $chart = (Resolve-Path -LiteralPath $ChartPath).Path
+} else {
+    & helm repo add prometheus-community https://prometheus-community.github.io/helm-charts --force-update
+    & helm repo update prometheus-community
+    $chart = 'prometheus-community/kube-prometheus-stack'
+}
 
 foreach ($cluster in @('secondary', 'primary')) {
     $context = Get-LabContext $config $cluster
@@ -35,7 +41,7 @@ grafana:
     annotations:
       iam.gke.io/gcp-service-account: $($config.grafana_service_account)
   plugins:
-    - grafana-bigquery-datasource 3.6.0
+    - grafana-bigquery-datasource@3.6.0
   additionalDataSources:
     - name: Prometheus-primary
       uid: prom-primary
@@ -67,7 +73,7 @@ prometheus:
 "@
     }
     $values = Write-Generated "$cluster-values.yaml" $overrides
-    & helm upgrade --install observability prometheus-community/kube-prometheus-stack `
+    & helm upgrade --install observability $chart `
         --version $ChartVersion --namespace monitoring --create-namespace `
         --kube-context $context --values (Join-Path $script:RepoRoot 'observability\values.yaml') `
         --values $values --wait --timeout 15m

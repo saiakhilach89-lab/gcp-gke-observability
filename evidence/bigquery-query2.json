@@ -1,0 +1,30 @@
+[
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-secondary", 
+    "p50_ms": "0.2889490006054984", 
+    "p95_ms": "0.7067900000947702", 
+    "p99_ms": "1.251659999979893"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-secondary", 
+    "p50_ms": "0.2812399998219917", 
+    "p95_ms": "0.8288489998449222", 
+    "p99_ms": "1.282238999920082"
+  }, 
+  {
+    "app": "storefront", 
+    "cluster_name": "gke-observe-primary", 
+    "p50_ms": "0.3063690000999486", 
+    "p95_ms": "0.7755219999125984", 
+    "p99_ms": "2.21972100007406"
+  }, 
+  {
+    "app": "checkout", 
+    "cluster_name": "gke-observe-primary", 
+    "p50_ms": "0.3070459997616126", 
+    "p95_ms": "1.191805999951612", 
+    "p99_ms": "1.647597000101086"
+  }
+]
